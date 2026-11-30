@@ -1012,6 +1012,8 @@ async function v7ConnectFirebase(config){
  const app=appMod.getApps().length?appMod.getApp():appMod.initializeApp(config);
  v7Auth=authMod.getAuth(app);v7Db=dbMod.getFirestore(app);
  v7Firebase={authMod,dbMod};
+ // Keep the Google session on this browser/device without relying on redirect state.
+ try{await authMod.setPersistence(v7Auth,authMod.browserLocalPersistence)}catch(persistError){console.warn('Firebase local persistence unavailable:',persistError)}
  if(!v7AuthReady){
   v7AuthReady=true;
   authMod.onAuthStateChanged(v7Auth,async user=>{
@@ -1019,13 +1021,30 @@ async function v7ConnectFirebase(config){
    if(user){v7CloudStatus('Signed in. Checking your private cloud library…');try{await v7CloudSync(true)}catch(e){v7CloudStatus('Signed in, but sync needs attention: '+e.message,true)}}
    else v7CloudStatus('Signed out. Your local library remains available.');
   });
-  try{const result=await authMod.getRedirectResult(v7Auth);if(result?.user)v7CloudStatus('Google sign-in successful. Preparing cloud sync…')}catch(e){v7CloudStatus('Sign-in result: '+e.message,true)}
  }
 }
 async function v7InitFirebaseUI(){
  try{await v7ConnectFirebase(NOVELFLOW_FIREBASE_CONFIG);v7CloudStatus('✓ Connected to NovelFlow Firebase. Sign in with Google to enable cloud sync.')}catch(e){v7CloudStatus('Firebase connection failed: '+e.message,true)}
- $('v7GoogleSignIn').onclick=async()=>{try{if(!v7Auth||!v7Firebase)throw new Error('Firebase could not initialise. Refresh the page and try again.');const provider=new v7Firebase.authMod.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});if(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||window.innerWidth<800){await v7Firebase.authMod.signInWithRedirect(v7Auth,provider)}else{try{await v7Firebase.authMod.signInWithPopup(v7Auth,provider)}catch(e){if(['auth/popup-blocked','auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e.code))await v7Firebase.authMod.signInWithRedirect(v7Auth,provider);else throw e}}}catch(e){let msg=e.message||String(e);if(e.code==='auth/unauthorized-domain')msg='This website domain is not authorised in Firebase Authentication. Add jalapenospicy.github.io under Authentication → Settings → Authorized domains.';v7CloudStatus('Google sign-in failed: '+msg,true)}};
- $('v7SyncNow').onclick=()=>v7CloudSync(false).catch(e=>v7CloudStatus('Sync failed: '+e.message,true));
+ $('v7GoogleSignIn').onclick=async()=>{
+  try{
+   if(!v7Auth||!v7Firebase)throw new Error('Firebase could not initialise. Refresh the page and try again.');
+   const provider=new v7Firebase.authMod.GoogleAuthProvider();
+   provider.setCustomParameters({prompt:'select_account'});
+   // Popup avoids the cross-domain sessionStorage hand-off that caused
+   // "missing initial state" with signInWithRedirect on GitHub Pages.
+   await v7Firebase.authMod.signInWithPopup(v7Auth,provider);
+   v7CloudStatus('Google sign-in successful. Preparing cloud sync…');
+  }catch(e){
+   let msg=e.message||String(e);
+   if(e.code==='auth/unauthorized-domain')msg='This website domain is not authorised in Firebase Authentication. Add jalapenospicy.github.io under Authentication → Settings → Authorized domains.';
+   else if(e.code==='auth/popup-blocked')msg='The browser blocked the Google sign-in popup. Allow popups for jalapenospicy.github.io, then try again.';
+   else if(e.code==='auth/popup-closed-by-user')msg='The Google sign-in window was closed before sign-in completed. Please try again.';
+   else if(e.code==='auth/operation-not-supported-in-this-environment')msg='This browser does not support popup sign-in. Open NovelFlow directly in Chrome or Opera rather than an embedded browser.';
+   v7CloudStatus('Google sign-in failed: '+msg,true);
+  }
+ };
+
+$('v7SyncNow').onclick=()=>v7CloudSync(false).catch(e=>v7CloudStatus('Sync failed: '+e.message,true));
  $('v7SignOut').onclick=async()=>{if(!v7Auth)return;try{await v7Firebase.authMod.signOut(v7Auth)}catch(e){v7CloudStatus('Sign-out failed: '+e.message,true)}};
  v7RenderAccount();
 }
