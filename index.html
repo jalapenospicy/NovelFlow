@@ -209,9 +209,9 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{ma
 </style>
 </head>
 <body>
-<div class="app" id="app" data-version="6.0"><div class="v3-topline"><div class="v3-brandmark">文</div><div class="v3-brandtext"><strong>NovelFlow</strong><small>Your personal reading space</small></div><button class="v3-top-action" id="quickTheme" aria-label="Change theme">◐</button></div>
+<div class="app" id="app" data-version="7.0"><div class="v3-topline"><div class="v3-brandmark">文</div><div class="v3-brandtext"><strong>NovelFlow</strong><small>Your personal reading space</small></div><button class="v3-top-action" id="quickTheme" aria-label="Change theme">◐</button></div>
   <header class="topbar">
-    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V6.0</span></div>
+    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V7.0</span></div>
     <div class="top-actions">
       <button class="iconbtn" id="themeQuick" title="Cycle theme">◐</button>
       <button class="iconbtn" id="historyQuick" title="Reading history">◷</button>
@@ -286,9 +286,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{ma
           <div id="v7UserInfo" class="hint">Sign in with Google to synchronise your library across supported browsers and devices.</div>
           <button class="primary wide" id="v7GoogleSignIn">Continue with Google</button>
           <div class="row" style="margin-top:8px"><button class="secondary wide" id="v7SyncNow" disabled>↻ Sync now</button><button class="secondary wide" id="v7SignOut" disabled>Sign out</button></div>
-          <div class="field"><label>FIREBASE WEB CONFIGURATION</label><textarea id="v7FirebaseConfig" rows="5" spellcheck="false" placeholder='Paste the Firebase config object here: {"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea><small class="hint">Paste the complete config from Firebase Console → Project settings → Your apps → SDK setup. This browser stores the config locally. Firebase web config is not a password; protect your database with the security rules in the setup guide.</small></div>
-          <button class="secondary wide" id="v7SaveFirebaseConfig">Save configuration & connect</button>
-          <div id="v7CloudStatus" class="v4-flow-status" aria-live="polite">Cloud sync is optional. NovelFlow continues to work locally without signing in.</div>
+          <div id="v7CloudStatus" class="v4-flow-status" aria-live="polite">Connecting securely to NovelFlow cloud…</div>
+          <small class="hint">Firebase is configured automatically. Sign in with Google to synchronise your private library. Local reading remains available when offline.</small>
           <p class="hint">Cloud data is private to the signed-in Firebase UID. Automatic sync runs after local changes when connected. Keep JSON backups as an independent copy.</p>
         </div>
         <div class="v6-backup-panel">
@@ -986,21 +985,29 @@ function v7MaybeAutoNext(){
  Promise.resolve(fetchNextChapter()).finally(()=>{setTimeout(()=>{v7AutoNextBusy=false},1800)});
 }
 
-// Firebase SDK is loaded only when the user supplies a Firebase web configuration.
-const V7_FIREBASE_CONFIG_KEY='novelflow_v7_firebase_config';
+// NovelFlow Firebase configuration is embedded, like the working SANDfil app.
+// Web API keys identify the Firebase project; Firestore security rules protect user data.
+const NOVELFLOW_FIREBASE_CONFIG={
+ apiKey:'AIzaSyBZlvavwRsys6x28W1cJgo81ONEmXuzQCA',
+ authDomain:'novelflow-b35c4.firebaseapp.com',
+ projectId:'novelflow-b35c4',
+ storageBucket:'novelflow-b35c4.firebasestorage.app',
+ messagingSenderId:'1066467230387',
+ appId:'1:1066467230387:web:c5bf380f267c507109e6c6',
+ measurementId:'G-MLBPL2Z475'
+};
 function v7CloudStatus(message,error=false){const el=$('v7CloudStatus');if(el){el.textContent=message;el.style.color=error?'#b33':'var(--muted)'} }
 function v7RenderAccount(){
  const stateEl=$('v7AccountState'),info=$('v7UserInfo'),sign=$('v7GoogleSignIn'),sync=$('v7SyncNow'),out=$('v7SignOut');
  if(v7CloudUser){stateEl.textContent='✓ Signed in · '+(v7CloudUser.displayName||v7CloudUser.email||'Google account');info.textContent=(v7CloudUser.email||'')+' · Private cloud storage linked to this account.';sign.textContent='Signed in with Google';sign.disabled=true;sync.disabled=false;out.disabled=false}
  else{stateEl.textContent='Not signed in · Local mode';info.textContent='Sign in with Google to synchronise your library across supported browsers and devices.';sign.textContent='Continue with Google';sign.disabled=false;sync.disabled=true;out.disabled=true}
 }
-function v7GetConfig(){try{return JSON.parse(localStorage.getItem(V7_FIREBASE_CONFIG_KEY)||'null')}catch(_){return null}}
 async function v7ConnectFirebase(config){
  if(!config||!config.apiKey||!config.authDomain||!config.projectId||!config.appId)throw new Error('Firebase config is incomplete. Include apiKey, authDomain, projectId and appId.');
  const [appMod,authMod,dbMod]=await Promise.all([
-  import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
-  import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),
-  import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js')
+  import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
+  import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js'),
+  import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js')
  ]);
  const app=appMod.getApps().length?appMod.getApp():appMod.initializeApp(config);
  v7Auth=authMod.getAuth(app);v7Db=dbMod.getFirestore(app);
@@ -1016,9 +1023,8 @@ async function v7ConnectFirebase(config){
  }
 }
 async function v7InitFirebaseUI(){
- const cfg=v7GetConfig();if(cfg){$('v7FirebaseConfig').value=JSON.stringify(cfg,null,2);try{await v7ConnectFirebase(cfg);v7CloudStatus('Firebase connected. Sign in to enable cloud sync.')}catch(e){v7CloudStatus('Firebase setup required: '+e.message,true)}}
- $('v7SaveFirebaseConfig').onclick=async()=>{try{const cfg=JSON.parse($('v7FirebaseConfig').value);localStorage.setItem(V7_FIREBASE_CONFIG_KEY,JSON.stringify(cfg));await v7ConnectFirebase(cfg);v7CloudStatus('Firebase configuration saved and connected. You can now sign in with Google.')}catch(e){v7CloudStatus('Could not connect: '+e.message,true)}};
- $('v7GoogleSignIn').onclick=async()=>{try{if(!v7Auth||!v7Firebase)throw new Error('Save a valid Firebase configuration first.');const provider=new v7Firebase.authMod.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});if(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||window.innerWidth<800){await v7Firebase.authMod.signInWithRedirect(v7Auth,provider)}else{try{await v7Firebase.authMod.signInWithPopup(v7Auth,provider)}catch(e){if(['auth/popup-blocked','auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e.code))await v7Firebase.authMod.signInWithRedirect(v7Auth,provider);else throw e}}}catch(e){v7CloudStatus('Google sign-in failed: '+e.message,true)}};
+ try{await v7ConnectFirebase(NOVELFLOW_FIREBASE_CONFIG);v7CloudStatus('✓ Connected to NovelFlow Firebase. Sign in with Google to enable cloud sync.')}catch(e){v7CloudStatus('Firebase connection failed: '+e.message,true)}
+ $('v7GoogleSignIn').onclick=async()=>{try{if(!v7Auth||!v7Firebase)throw new Error('Firebase could not initialise. Refresh the page and try again.');const provider=new v7Firebase.authMod.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});if(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||window.innerWidth<800){await v7Firebase.authMod.signInWithRedirect(v7Auth,provider)}else{try{await v7Firebase.authMod.signInWithPopup(v7Auth,provider)}catch(e){if(['auth/popup-blocked','auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e.code))await v7Firebase.authMod.signInWithRedirect(v7Auth,provider);else throw e}}}catch(e){let msg=e.message||String(e);if(e.code==='auth/unauthorized-domain')msg='This website domain is not authorised in Firebase Authentication. Add jalapenospicy.github.io under Authentication → Settings → Authorized domains.';v7CloudStatus('Google sign-in failed: '+msg,true)}};
  $('v7SyncNow').onclick=()=>v7CloudSync(false).catch(e=>v7CloudStatus('Sync failed: '+e.message,true));
  $('v7SignOut').onclick=async()=>{if(!v7Auth)return;try{await v7Firebase.authMod.signOut(v7Auth)}catch(e){v7CloudStatus('Sign-out failed: '+e.message,true)}};
  v7RenderAccount();
