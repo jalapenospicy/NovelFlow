@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="novelflow-build" content="V9.0-smart-library-translation-insights-20261130">
+<meta name="novelflow-build" content="V10.0-smart-reading-translation-library-20261201">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#172235">
-<title>NovelFlow V9 — Smart Reading, Translation Memory & Insights</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<title>NovelFlow V10 — Smart Reading, Translation Studio & Library Intelligence</title>
 <style>
 :root{--bg:#f3f5f9;--panel:#fff;--ink:#202938;--muted:#748096;--line:#e5e9f0;--accent:#667eea;--accent2:#8b5cf6;--soft:#eef0ff;--reader:#fff;--shadow:0 10px 30px #1722350c;--radius:18px}
 [data-theme="dark"]{--bg:#101722;--panel:#182333;--ink:#e8edf5;--muted:#9ba9bc;--line:#2b394c;--accent:#9aa8ff;--accent2:#b49aff;--soft:#29334d;--reader:#182333;--shadow:0 10px 30px #0003}
@@ -231,7 +232,7 @@ ign,left);max-width:var(--reader-width,760px);margin-left:auto;margin-right:auto
 .v8-reader-tools label{display:flex;align-items:center;gap:8px;font-size:12px}.v8-reader-tools label input{width:17px;height:17px;accent-color:var(--accent)}.v8-reader-tools label span{font-size:10px;color:var(--muted)}.v8-gesture-hint{font-size:10px;color:var(--muted)}
 .v8-queue{margin:14px 0 0;padding:14px;background:var(--bg);box-shadow:none}.v8-queue-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.v8-queue-head h3{margin:4px 0;font-size:15px}.v8-queue-head p{margin:4px 0}.v8-queue-form{display:grid;grid-template-columns:1.3fr 1fr auto;gap:7px;margin:12px 0}.v8-queue-form input{min-width:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px}.v8-queue-list{display:grid;gap:7px}.v8-queue-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-width:0}.v8-queue-item .qmain{flex:1;min-width:0}.v8-queue-item strong{display:block;font-size:11px;overflow-wrap:anywhere}.v8-queue-item small{display:block;color:var(--muted);font-size:9px;overflow-wrap:anywhere}.v8-queue-item button{background:var(--soft);color:var(--ink);border-radius:8px;padding:6px 8px;font-size:10px}.v8-updates-panel h2{font-size:23px;margin:6px 0}.v8-release-card{border:1px solid var(--line);border-radius:16px;padding:15px;margin:13px 0;background:var(--bg)}.v8-release-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.v8-release-top strong{font-size:14px}.v8-change-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}.v8-change-grid article{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.v8-change-grid h3{font-size:12px;margin:8px 0 4px}.v8-change-grid p,.v8-release-card li{font-size:11px;line-height:1.55;color:var(--muted)}.v8-change-tag{font-size:9px;font-weight:850;letter-spacing:.8px;padding:4px 7px;border-radius:20px}.v8-change-tag.added{background:#e7f7ee;color:#18734b}.v8-change-tag.improved{background:#edf0ff;color:#5367c7}.v8-release-foot{font-size:10px;color:var(--muted);line-height:1.6;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 #readingProgressBar{transition:width .12s linear}
-@media(max-width:800px){.v7-cloud-top{display:grid;grid-template-columns:1fr;margin-bottom:11px}.v7-cloud-top-actions{display:grid;grid-template-columns:1fr 1fr}.v7-cloud-top-actions #v7GoogleSignIn{grid-column:1/-1}.v7-cloud-top-status{grid-column:1}.v8-queue-form{grid-template-columns:1fr}.v8-change-grid{grid-template-columns:1fr}.v3-bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.v3-nav-item small{font-size:8px}.v3-nav-item span{font-size:18px}}
+@media(max-width:800px){.v7-cloud-top{display:grid;grid-template-columns:1fr;margin-bottom:11px}.v7-cloud-top-actions{display:grid;grid-template-columns:1fr 1fr}.v7-cloud-top-actions #v7GoogleSignIn{grid-column:1/-1}.v7-cloud-top-status{grid-column:1}.v8-queue-form{grid-template-columns:1fr}.v8-change-grid{grid-template-columns:1fr}.v3-bottom-nav{grid-template-columns:repeat(7,minmax(0,1fr))}.v3-nav-item small{font-size:8px}.v3-nav-item span{font-size:18px}}
 @media(min-width:801px){.v8-cloud-top{margin-bottom:14px}}
 
 
@@ -252,6 +253,13 @@ ign,left);max-width:var(--reader-width,760px);margin-left:auto;margin-right:auto
 .v9-badge{font-size:9px;padding:3px 7px;border-radius:20px;background:var(--soft);color:var(--muted)}
 @media(max-width:650px){.v9-insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* V10 workspace and responsive comparison layout */
+.v10-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.v10-card{border:1px solid var(--line);border-radius:16px;padding:15px;background:var(--bg);min-width:0}.v10-card-head{display:flex;gap:10px;align-items:center;margin-bottom:12px}.v10-card-head>span{font-size:24px}.v10-card-head b,.v10-card-head small{display:block}.v10-card-head small{font-size:10px;color:var(--muted);margin-top:3px}.v10-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.v10-stats>div{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px}.v10-stats strong,.v10-stats small{display:block}.v10-stats strong{font-size:19px}.v10-stats small{font-size:9px;color:var(--muted)}.v10-reader-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.v10-reader-tools select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px}.v10-edit-wrap textarea{width:100%;min-height:220px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;line-height:1.6}.v10-compare-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-bottom:1px solid var(--line);padding:0 0 14px;margin-bottom:14px}.v10-original{color:var(--muted);font-size:.88em;border-left:2px solid var(--accent);padding-left:12px;line-height:1.8}.v10-translated{line-height:1.8}.v10-compare-results{margin-top:12px;display:grid;gap:10px}.v10-compare-results article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;line-height:1.55}.v10-compare-results b{display:block;margin-bottom:5px}.v10-correction-row{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0;font-size:11px}.v10-correction-row button{background:var(--soft);color:var(--ink);border-radius:8px;padding:5px 8px}.v10-grid .field textarea{min-height:75px}.v10-grid .row input{min-width:0;width:50%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}.v10-grid .field input,.v10-grid .field select{background:var(--panel)}
+body[data-v3-page="v10"] #homeDashboard{display:none!important}body[data-v3-page="v10"] .v3-page-section{display:none!important}body[data-v3-page="v10"] #v10Panel{display:block!imp
+ortant}body[data-v3-page="v10"] .sidebar{display:none!important}body[data-v3-page="v10"] .hero{display:none!important}
+@media(max-width:800px){.v10-grid{grid-template-columns:1fr}.v10-compare-row{grid-template-columns:1fr;gap:7px}.v10-stats strong{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -271,7 +279,7 @@ ign,left);max-width:var(--reader-width,760px);margin-left:auto;margin-right:auto
     <div id="v7CloudStatus" class="v4-flow-status v7-cloud-top-status" aria-live="polite">Connecting securely to NovelFlow cloud…</div>
   </section>
   <header class="topbar">
-    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V9.0</span></div>
+    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V10.0</span></div>
     <div class="top-actions">
       <button class="iconbtn" id="themeQuick" title="Cycle theme">◐</button>
       <button class="iconbtn" id="historyQuick" title="Reading history">◷</button><button class="iconbtn" id="updatesQuick" title="What's new">✦ Updates</button>
@@ -402,6 +410,12 @@ ign,left);max-width:var(--reader-width,760px);margin-left:auto;margin-right:auto
           <div class="reader-controls"><button id="focusModeBtn">⛶ Focus</button><button id="autoScrollBtn">▶ Auto-scroll</button><button id="noteBtn">✎ Note</button><button id="toggleOriginal">文 Show original</button><button id="bookmarkBtn">☆ Bookmark</button><button id="saveChapter">↓ Save</button><button id="exportChapter">⇧ TXT</button><button id="exportEpubBtn">EPUB</button></div>
         </div>
         <div class="tabs"><button class="tab active" data-tab="reader">Reader</button><button class="tab" data-tab="glossary">Glossary</button><button class="tab" data-tab="history">History & saved</button></div>
+        <div class="v10-reader-tools">
+          <label class="hint">READING VIEW <select id="v10ViewMode"><option value="toggle">Translation only</option><option value="both">Original + translation stacked</option><option value="side">Side-by-side</option></select></label>
+          <button class="secondary small" id="v10EditTranslation">✎ Edit translation</button>
+          <button class="secondary small" id="v10SaveCorrection">Save edited translation</button>
+        </div>
+        <div class="v10-edit-wrap hidden" id="v10EditWrap"><textarea id="v10TranslationEditor" placeholder="Edit the translated chapter here. Your corrections can be saved to this chapter."></textarea><div class="hint">Edits are saved to this chapter and its history record. Use Translation Memory below to store reusable terminology corrections.</div></div>
         <div id="readerTab">
           <div class="reader" id="reader">
             <div class="empty"><div><div class="symbol">书</div><b>Your story starts here</b><p>Fetch a chapter URL, paste Chinese text, or import a chapter file.</p></div></div>
@@ -449,9 +463,39 @@ ign,left);max-width:var(--reader-width,760px);margin-left:auto;margin-right:auto
         <h3>✧ Translation tips</h3>
         <div class="hint">For the most natural results, translate one chapter at a time. If a chapter is very long, NovelFlow splits it into smaller passages. Translation engines may still mistranslate names, idioms, cultivation terms, historical titles or pronouns. Add recurring terms to your glossary and review important passages against the Chinese original.</div>
       </section>
+      <section class="panel v3-page-section" data-page="v10" id="v10Panel">
+        <div class="eyebrow">V10 WORKSPACE</div><h2>Smart Reading & Library Intelligence</h2><p class="hint">Your new reading controls, translation tools and novel shelves. All new records are stored in the existing NovelFlow data state and included in backup/cloud sync.</p>
+        <div class="v10-grid">
+          <article class="v10-card"><div class="v10-card-head"><span>📖</span><div><b>Smart Reading Assistant</b><small>Session tracking and reading goals</small></div></div>
+            <div class="v10-stats"><div><strong id="v10SessionTime">0m</strong><small>Today’s reading time</small></div><div><strong id="v10ChaptersToday">0</strong><small>Chapters opened today</small></div><div><strong id="v10WordsToday">0</strong><small>Estimated words today</small></div></div>
+            <div class="field"><label>DAILY CHAPTER GOAL</label><input id="v10DailyGoal" type="number" min="1" max="100" value="5"></div><div class="progress"><span id="v10GoalProgress"></span></div><p class="hint" id="v10GoalLabel">0 / 5 chapters today</p>
+            <div class="field"><label>WEEKLY CHAPTER GOAL</label><input id="v10WeeklyGoal" type="number" min="1" max="500" value="30"></div><p class="hint" id="v10WeeklyLabel">0 / 30 chapters this week</p>
+            <button class="primary wide" id="v10SaveGoals">Save reading goals</button>
+          </article>
+          <article class="v10-card"><div class="v10-card-head"><span>🌐</span><div><b>Advanced Translation Studio</b><small>Compare engines and manage corrections</small></div></div>
+            <div class="field"><label>COMPARE TRANSLATION PROVIDERS</label><div class="row"><select id="v10ProviderA"><option value="google">Google</option><option value="mymemory">MyMemory</option><option value="lingva">Lingva</option><option value="libre">LibreTranslate</option><option value="yandex">Yandex</option></select><select id="v10ProviderB"><option value="lingva">Lingva</option><option value="google">Google</option><option value="mymemory">MyMemory</option><option value="libre">LibreTranslate</option><option value="yandex">Yandex</option></select></div></div>
+            <button class="primary wide" id="v10CompareProviders">Compare first passage</button><div id="v10CompareResults" class="v10-compare-results hint">Load a chapter to compare translation providers. Comparison uses the first passage (up to 1,000 characters) to limit unnecessary requests.</div>
+            <div class="field"><label>REUSABLE TRANSLATION CORRECTION</label><div class="row"><input id="v10CorrectionFrom" placeholder="Text to replace"><input id="v10CorrectionTo" placeholder="Preferred wording"></div></div><button class="secondary wide" id="v10AddCorrection">＋ Save correction to translation memory</button><div id="v10CorrectionList" class="v10-correction-list"></div>
+          </article>
+          <article class="v10-card"><div class="v10-card-head"><span>📚</span><div><b>Library Intelligence</b><small>Reading shelves, metadata and collection filters</small></div></div>
+            <div class="field"><label>SELECT A NOVEL</label><select id="v10NovelSelect"><option value="">Choose a novel</option></select></div>
+            <div class="field"><label>READING SHELF</label><select id="v10Shelf"><option value="want">Want to read</option><option value="reading">Currently reading</option><option value="completed">Completed</option><option value="onhold">On hold</option><option value="dropped">Dropped</option></select></div>
+            <div class="field"><label>GENRE / TAGS</label><input id="v10Genre" placeholder="Genre"><input id="v10Tags" placeholder="Tags separated by commas"></div>
+            <div class="field"><label>DESCRIPTION / PERSONAL NOTE</label><textarea id="v10Description" placeholder="Novel synopsis or your personal notes"></textarea></div>
+            <button class="primary wide" id="v10SaveNovel">Save novel details</button><p class="hint" id="v10LibraryStatus">Choose a novel to edit its shelf and metadata.</p>
+          </article>
+        </div>
+      </section>
+
       <section class="panel v3-page-section v8-updates-panel" data-page="updates" id="updatesPanel">
-        <div class="eyebrow">VERSION NOTES</div><h2>What's new in NovelFlow V9</h2>
+        <div class="eyebrow">VERSION NOTES</div><h2>What's new in NovelFlow V10</h2>
         <p class="hint">A dedicated change log for every release. This page records what was added, improved, changed or removed.</p>
+        <div class="v8-release-card"><div class="v8-release-top"><strong>V10.0 · Smart Reading, Translation Studio & Library Intelligence</strong><span class="pill">Current</span></div><div class="v8-change-grid">
+          <article><span class="v8-change-tag added">ADDED</span><h3>Smart Reading Assistant</h3><p>Daily and weekly chapter goals, today’s chapter and estimated word counts, and active reading-session time tracking. Existing chapter position recovery remains in place.</p></article>
+          <article><span class="v8-change-tag added">ADDED</span><h3>Advanced Translation Studio</h3><p>Side-by-side original/translated reading, editable chapter translations, reusable phrase corrections and a two-provider first-passage comparison tool.</p></article>
+          <article><span class="v8-change-tag added">ADDED</span><h3>Library Intelligence</h3><p>Dedicated reading shelves, quick metadata editing, genre and tags, and personal novel descriptions/notes. Existing library search, sorting and status filters remain available.</p></article>
+          <article><span class="v8-change-tag improved">IMPROVED</span><h3>Data continuity</h3><p>New goals, correction memory and novel metadata are stored in the existing NovelFlow state and flow through the existing JSON backup, IndexedDB persistence and signed-in cloud sync.</p></article>
+        </div><div class="v8-release-foot"><b>REMOVED:</b> No existing features or stored records intentionally removed. <b>PRESERVED:</b> V9 insights and bulk queue, V8 continuous reading and navigation, V7.2 Firebase Google sign-in, Firestore sync, storage key novelflow_v1, translation providers, saved chapters, notes, bookmarks, EPUB export and JSON backup.</div></div>
         <div class="v8-release-card"><div class="v8-release-top"><strong>V9.0 · Smart Reading & Library Intelligence</strong><span class="pill">Current</span></div><div class="v8-change-grid">
           <article><span class="v8-change-tag added">ADDED</span><h3>Reading insights</h3><p>Home dashboard now summarises chapters opened in the last seven days, translated words saved, active reading days, current streak and daily activity chart.</p></article>
           <article><span class="v8-change-tag added">ADDED</span><h3>Bulk chapter queue import</h3><p>Paste multiple chapter URLs, one per line, and add them to the queue in reading order. Duplicate URLs are skipped.</p></article>
@@ -459,7 +503,7 @@ ign,left);max-width:var(--reader-width,760px);margin-left:auto;margin-right:auto
           <article><span class="v8-change-tag improved">IMPROVED</span><h3>Queue & library persistence</h3><p>Queue and terminology remain in the existing NovelFlow state, so JSON backup, IndexedDB persistence and signed-in Firestore sync continue to include them.</p></article>
         </div><div class="v8-release-foot"><b>REMOVED:</b> No existing features or stored records intentionally removed. <b>PRESERVED:</b> V8 continuous reading, gestures, reading position, Firebase Google sign-in, Firestore sync, existing storage key, translation providers, library, notes, bookmarks and EPUB export.</div></div>
         <div class="v8-release-card"><div class="v8-release-top"><strong>V8.0 · Reading Experience Update</strong><span class="pill">Previous</span></div><ul><li>Chapter queue with ordering and continuous reading.</li><li>Reading progress and position recovery.</li><li>Swipe and keyboard chapter navigation.</li><li>Account panel at the top and dedicated release notes.</li></ul></div>
-        <div class="v8-release-card"><div class="v8-release-top"><strong>V8.0 · Reading Experience Update</strong><span class="pill">Previous</span></div><div class="v8-change-grid">
+        <div class="v8-release-card"><div class="v8-release-top"><strong>V8.0 · Reading Experience Update</strong><span class="pill">Current</span></div><div class="v8-change-grid">
           <article><span class="v8-change-tag added">ADDED</span><h3>Chapter queue</h3><p>Queue upcoming chapter URLs, reorder them, remove individual entries and see how many remain. The Next Chapter button uses queued chapters first.</p></article>
           <article><span class="v8-change-tag added">ADDED</span><h3>Continuous reading</h3><p>A visible reader toggle automatically advances when you reach the end, using your queue first and the site's detectable next link as fallback.</p></article>
           <article><span class="v8-change-tag improved">IMPROVED</span><h3>Reading progress</h3><p>Live percentage and progress bar update while reading. Position is saved to the current chapter and restored when you return.</p></article>
@@ -485,10 +529,11 @@ ign,left);max-width:var(--reader-width,760px);margin-left:auto;margin-right:auto
   <button class="v3-nav-item v3-nav-reader" data-page="reader"><span>文</span><small>Read</small></button>
   <button class="v3-nav-item" data-page="studio"><span>✧</span><small>Studio</small></button>
   <button class="v3-nav-item" data-page="more"><span>⋯</span><small>More</small></button>
+  <button class="v3-nav-item" data-page="v10"><span>✧</span><small>V10 Tools</small></button>
   <button class="v3-nav-item" data-page="updates"><span>✦</span><small>Updates</small></button>
 </nav>
 <div class="v3-toast" id="v3Toast" role="status" aria-live="polite"></div>
-<div class="footer">NovelFlow V9 · Smart Chapter Manager · Translation Memory · Reading Insights · Firebase Cloud Sync</div>
+<div class="footer">NovelFlow V10 · Smart Reading · Advanced Translation Studio · Library Intelligence · Firebase Cloud Sync</div>
 </div>
 <script>
 (() => {
@@ -512,7 +557,7 @@ function paragraphs(s){return cleanText(s).split(/\n\s*\n|(?<=。)\s*(?=[^\n])/u
 function applyGlossary(s){
  let out=String(s||'');
  const terms=(state.glossary||[]).filter(x=>x.cn&&x.en&&(!x.novelId||x.novelId===state.currentNovelId)).sort((a,b)=>String(b.cn).length-String(a.cn).length);
- for(const t of terms){const escaped=String(t.cn).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');try{out=out.replace(new RegExp(escaped,'gi'),()=>String(t.en))}catch(_){out=out.split(t.cn).join(t.en)}}
+ for(const t of terms){const escaped=String(t.cn).replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&');try{out=out.replace(new RegExp(escaped,'gi'),()=>String(t.en))}catch(_){out=out.split(t.cn).join(t.en)}}
  return out;
 }
 function applySettings(){const actualTheme=state.settings.theme==='adaptive'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):state.settings.theme;document.documentElement.dataset.theme=actualTheme;$('theme').value=state.settings.theme;$('fontSize').value=state.settings.fontSize;$('fontSizeVal').textContent=state.settings.fontSize+'px';$('lineHeight').value=Math.round(state.settings.lineHeight*10);$('lineVal').textContent=state.settings.lineHeight.toFixed(1);$('fontFamily').value=state.settings.fontFamily;$('displayMode').value=state.settings.displayMode;document.documentElement.style.setProperty('--reader-size',state.settings.fontSize+'px');document.documentElement.style.setProperty('--reader-line',state.settings.lineHeight);document.documentElement.style.setProperty('--reader-font',state.settings.fontFamily);
@@ -530,8 +575,8 @@ function renderReader(){ $('readerTitle').textContent=currentTitle||'Your next c
  if(!currentText){$('reader').innerHTML='<div class="empty"><div><div class="symbol">书</div><b>Your story starts here</b><p>Fetch a chapter URL, paste Chinese text, or import a chapter file.</p></div></div>';return}
  const src=paragraphs(currentText), tr=paragraphs(currentTranslation);let html='';
  if(!currentTranslation){html='<p class="hint">Original chapter loaded. Choose a provider and tap “Translate chapter”.</p>'}
- else if(state.settings.displayMode==='both'){let n=Math.max(src.length,tr.length);for(let i=0;i<n;i++){if(src[i])html+='<p class="cn">'+escapeHTML(src[i])+'</p>';if(tr[i])html+='<p class="translation">'+escapeHTML(applyGlossary(tr[i]))+'</p>'}}
- else {html=tr.map(p=>'<p class="translation">'+escapeHTML(applyGlossary(p))+'</p>').join('')}
+ else if(state.settings.displayMode==='both'||state.settings.displayMode==='side'){let n=Math.max(src.length,tr.length);for(let i=0;i<n;i++){if(state.settings.displayMode==='side'){html+='<div class="v10-compare-row"><div class="v10-original">'+(src[i]?escapeHTML(src[i]):'')+'</div><div class="v10-translated">'+(tr[i]?escapeHTML(v10ApplyCorrections(applyGlossary(tr[i]))):'')+'</div></div>'}else{if(src[i])html+='<p class="cn">'+escapeHTML(src[i])+'</p>';if(tr[i])html+='<p class="translation">'+escapeHTML(v10ApplyCorrections(applyGlossary(tr[i])))+'</p>'}}}
+ else {html=tr.map(p=>'<p class="translation">'+escapeHTML(v10ApplyCorrections(applyGlossary(p)))+'</p>').join('')}
  if(state.settings.displayMode==='toggle'&&state.showOriginal){html+='<hr style="border:0;border-top:1px solid var(--line);margin:25px 0"><div class="pill" style="margin-bottom:15px">ORIGINAL CHINESE</div>'+src.map(p=>'<p class="cn">'+escapeHTML(p)+'</p>').join('')}
  $('reader').innerHTML='<article class="chapter-text">'+html+'</article>';
  const ps=$('reader').querySelectorAll('p');ps.forEach((p,i)=>{p.dataset.paragraph=String(i);const note=state.notes.find(n=>n.url===currentUrl&&n.paragraphIndex===i);if(note)p.classList.add('note-mark')});
@@ -853,7 +898,7 @@ async function backupAll(){
  try{
   state._savedAt=Date.now();
   try{await idbSave()}catch(_){}
-  const payload={...state,backupVersion:8,product:'NovelFlow',exportedAt:new Date().toISOString()};
+  const payload={...state,backupVersion:10,product:'NovelFlow',exportedAt:new Date().toISOString()};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   download(blob,'novelflow-complete-backup-'+new Date().toISOString().slice(0,10)+'.json');
   const status=$('backupStatus');if(status)status.textContent='Complete JSON backup downloaded successfully.';
@@ -961,7 +1006,7 @@ function v8RenderQueue(){
 }
 function v8AddQueueItem(){const url=$('v8QueueUrl').value.trim(),title=$('v8QueueTitle').value.trim();try{const u=new URL(url);if(!/^https?:$/.test(u.protocol))throw 0;if(state.chapterQueue.some(x=>x.url===u.href)){v3Toast('That chapter is already queued');return}state.chapterQueue.push({url:u.href,title:title||titleFromUrl(u.href),addedAt:Date.now()});persist();$('v8QueueUrl').value='';$('v8QueueTitle').value='';v8RenderQueue();v3Toast('Chapter added to queue')}catch(e){v3Toast('Enter a valid http:// or https:// chapter URL')}}
 function v9BulkAddQueue(){
- const raw=$('v9BulkQueue')?.value||'',urls=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const raw=$('v9BulkQueue')?.value||'',urls=raw.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
  if(!urls.length){v3Toast('Paste one or more chapter URLs first');return}
  let added=0,skipped=0;
  for(const rawUrl of urls){try{const u=new URL(rawUrl);if(!/^https?:$/.test(u.protocol)){skipped++;continue}if(state.chapterQueue.some(x=>x.url===u.href)){skipped++;continue}state.chapterQueue.push({url:u.href,title:titleFromUrl(u.href),addedAt:Date.now()});added++}catch(_){skipped++}}
@@ -1112,7 +1157,34 @@ $('textAlign').onchange=()=>{state.settings.textAlign=$('textAlign').value;apply
 document.querySelectorAll('[data-font]').forEach(b=>b.onclick=()=>{$('fontSize').value=b.dataset.font;state.settings.fontSize=+b.dataset.font;applySettings();if(currentText)renderReader();persist()});
 $('startNewNovelBtn').onclick=()=>{setV3Page('studio');$('novelAutoTitle').focus()};
 
-$('addNovelBtn').onclick=addNovel;$('novelSelect').onchange=e=>{selectNovel(e.target.value);v4SyncNovelPicker()};$('backupBtn').onclick=backupAll;$('backupInput').onchange=e=>{if(e.target.files[0])restoreAll(e.target.files[0]);e.target.value=''};load();if($('v7ContinuousRead'))$('v7ContinuousRead').checked=state.settings.continuousRead===true;if($('v8ContinuousToggle'))$('v8ContinuousToggle').checked=state.settings.continuousRead===true;v8RenderQueue();applySettings();renderLists();renderLibrary();renderNotes();v9RenderInsights();setV3Page('home');idbHydrate().finally(()=>v7InitFirebaseUI());setStatus('NovelFlow V9 ready. Smart queue, terminology memory and reading insights are available.');if(state.current){currentText=state.current.source||'';currentTranslation=state.current.translation||'';currentUrl=state.current.url||'';currentTitle=state.current.title||'';renderReader();$('url').value=currentUrl;$('sourceInput').value=currentText;$('chapterTitle').value=currentTitle}
+$('addNovelBtn').onclick=addNovel;$('novelSelect').onchange=e=>{selectNovel(e.target.value);v4SyncNovelPicker()};$('backupBtn').onclick=backupAll;$('backupInput').onchange=e=>{if(e.target.files[0])restoreAll(e.target.files[0]);e.target.value=''};load();if($('v7ContinuousRead'))$('v7ContinuousRead').checked=state.settings.continuousRead===true;if($('v8ContinuousToggle'))$('v8ContinuousToggle').checked=state.settings.continuousRead===true;v8RenderQueue();applySettings();renderLists();renderLibrary();renderNotes();v9RenderInsights();setV3Page('home');idbHydrate().finally(()=>v7InitFirebaseUI());setStatus('NovelFlow V10 ready. Smart reading, translation tools and library shelves are available.');if(state.current){currentText=state.current.source||'';currentTranslation=state.current.translation||'';currentUrl=state.current.url||'';currentTitle=state.current.title||'';renderReader();$('url').value=currentUrl;$('sourceInput').value=currentText;$('chapterTitle').value=currentTitle}
+
+// V10: additive state extensions. Existing novelflow_v1 storage and Firebase flows remain unchanged.
+state.readingGoals=state.readingGoals||{daily:5,weekly:30};
+state.translationCorrections=Array.isArray(state.translationCorrections)?state.translationCorrections:[];
+state.readingSessions=Array.isArray(state.readingSessions)?state.readingSessions:[];
+function v10ApplyCorrections(text){let out=String(text||'');const corrections=Array.isArray(state.translationCorrections)?state.translationCorrections:[];for(const c of corrections.filter(x=>!x.novelId||x.novelId===state.currentNovelId).slice().sort((a,b)=>String(b.from||'').length-String(a.from||'').length)){if(!c.from)continue;try{out=out.replace(new RegExp(String(c.from).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),()=>String(c.to||''))}catch(_){}}return out}
+function v10TodayKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function v10DayHistory(){const k=v10TodayKey();return (state.history||[]).filter(x=>v10TodayKey(new Date(Number(x.at)||0))===k)}
+function v10RenderGoals(){const h=v10DayHistory(),words=h.reduce((n,x)=>n+String(x.translation||'').trim().split(/\s+/).filter(Boolean).length,0),todaySecs=state.readingSessions.filter(x=>x.day===v10TodayKey()).reduce((n,x)=>n+(Number(x.seconds)||0),0);const weekStart=new Date();weekStart.setHours(0,0,0,0);weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));const week=(state.history||[]).filter(x=>Number(x.at)>=weekStart.getTime()).length;const g=state.readingGoals||{daily:5,weekly:30};$('v10SessionTime').textContent=Math.floor(todaySecs/60)+'m';$('v10ChaptersToday').textContent=h.length;$('v10WordsToday').textContent=words>999?(words/1000).toFixed(1)+'k':words;$('v10DailyGoal').value=g.daily||5;$('v10WeeklyGoal').value=g.weekly||30;$('v10GoalProgress').style.width=Math.min(100,h.length/Math.max(1,g.daily)*100)+'%';$('v10GoalLabel').textContent=h.length+' / '+g.daily+' chapters today';$('v10WeeklyLabel').textContent=week+' / '+g.weekly+' chapters this week'}
+let v10LastTick=Date.now();setInterval(()=>{const now=Date.now(),delta=Math.min(5,Math.max(0,Math.round((now-v10LastTick)/1000)));v10LastTick=now;if(delta&&document.visibilityState==='visible'&&document.body.dataset.v3Page==='reader'&&currentText){let k=v10TodayKey(),entry=state.readingSessions.find(x=>x.day===k);if(!entry){entry={day:k,seconds:0};state.readingSessions.push(entry)}entry.seconds=(entry.seconds||0)+delta;if(entry.seconds%30<delta){persist();v10RenderGoals()}}},1000);
+document.addEventListener('visibilitychange',()=>{v10LastTick=Date.now();if(document.visibilityState==='hidden')persist()});
+function v10RenderNovelPicker(){const el=$('v10NovelSelect');if(!el)return;const old=el.value;el.innerHTML='<option value="">Choose a novel</option>'+state.novels.map(n=>'<option value="'+escapeHTML(n.id)+'">'+escapeHTML(n.title)+'</option>').join('');if(state.novels.some(n=>n.id===old))el.value=old;else if(state.novels.some(n=>n.id===state.currentNovelId))el.value=state.currentNovelId;v10LoadNovelFields()}
+function v10LoadNovelFields(){const n=state.novels.find(x=>x.id===$('v10NovelSelect').value);$('v10Shelf').value=n?.status||'want';$('v10Genre').value=n?.genre||'';$('v10Tags').value=(n?.tags||[]).join(', ');$('v10Description').value=n?.description||'';$('v10LibraryStatus').textContent=n?'Editing: '+n.title:'Choose a novel to edit its shelf and metadata.'}
+function v10RenderCorrections(){const el=$('v10CorrectionList');if(!el)return;el.innerHTML=state.translationCorrections.length?state.translationCorrections.map((c,i)=>'<div class="v10-correction-row"><span>'+escapeHTML(c.from)+' → '+escapeHTML(c.to)+'</span><button data-v10-del="'+i+'">Remove</button></div>').join(''):'<p class="hint">No reusable phrase corrections saved yet.</p>'}
+$('v10SaveGoals').onclick=()=>{state.readingGoals={daily:Math.max(1,Math.min(100,Number($('v10DailyGoal').value)||5)),weekly:Math.max(1,Math.min(500,Number($('v10WeeklyGoal').value)||30))};persist();v10RenderGoals();v3Toast('Reading goals saved')};
+$('v10NovelSelect').onchange=v10LoadNovelFields;
+$('v10SaveNovel').onclick=()=>{const n=state.novels.find(x=>x.id===$('v10NovelSelect').value);if(!n){v3Toast('Choose a novel first');return}Object.assign(n,{status:$('v10Shelf').value,genre:$('v10Genre').value.trim(),tags:$('v10Tags').value.split(',').map(x=>x.trim()).filter(Boolean),description:$('v10Description').value.trim(),updatedAt:Date.now()});persist();renderLibrary();v10RenderNovelPicker();$('v10NovelSelect').value=n.id;v10LoadNovelFields();v3Toast('Novel shelf and metadata saved')};
+$('v10AddCorrection').onclick=()=>{const from=$('v10CorrectionFrom').value.trim(),to=$('v10CorrectionTo').value.trim();if(!from||!to){v3Toast('Enter both the text to replace and preferred wording');return}const i=state.translationCorrections.findIndex(x=>x.from.toLowerCase()===from.toLowerCase());const item={from,to,novelId:state.currentNovelId||'',updatedAt:Date.now()};if(i>=0)state.translationCorrections[i]=item;else state.translationCorrections.push(item);$('v10CorrectionFrom').value='';$('v10CorrectionTo').value='';persist();v10RenderCorrections();if(currentText)renderReader();v3Toast('Reusable correction saved')};
+$('v10CorrectionList').onclick=e=>{const i=e.target.dataset.v10Del;if(i!==undefined){state.translationCorrections.splice(Number(i),1);persist();v10RenderCorrections();if(currentText)renderReader()}};
+$('v10ViewMode').onchange=e=>{state.settings.displayMode=e.target.value;persist();renderReader()};
+$('v10EditTranslation').onclick=()=>{$('v10EditWrap').classList.toggle('hidden');$('v10TranslationEditor').value=currentTranslation||''};
+$('v10SaveCorrection').onclick=()=>{const edited=cleanText($('v10TranslationEditor').value);if(!edited){v3Toast('There is no edited translation to save');return}currentTranslation=edited;if(state.current)state.current.translation=edited;const item=state.history.find(x=>x.url===currentUrl&&currentUrl);if(item)item.translation=edited;const saved=state.saved.find(x=>x.url===currentUrl&&currentUrl);if(saved)saved.translation=edited;persist();renderReader();$('v10EditWrap').classList.add('hidden');v3Toast('Edited chapter translation saved')};
+$('v10CompareProviders').onclick=async()=>{if(!currentText){v3Toast('Load a chapter first');return}const a=$('v10ProviderA').value,b=$('v10ProviderB').value;if(a===b){v3Toast('Choose two different providers');return}const sample=paragraphs(currentText)[0]?.slice(0,1000)||currentText.slice(0,1000),out=$('v10CompareResults');out.textContent='Comparing providers…';const run=async p=>{try{return await translateWith(p,sample,$('targetLang').value)}catch(e){return 'Unavailable: '+e.message}};const results=await Promise.all([run(a),run(b)]);out.innerHTML='<article><b>'+escapeHTML(a)+'</b>'+escapeHTML(results[0])+'</article><article><b>'+escapeHTML(b)+'</b>'+escapeHTML(results[1])+'</article><p class="hint">Comparison is limited to the first passage; provider output may vary by availability and rate limits.</p>'};
+const v10OldRenderReader=renderReader;renderReader=function(){v10OldRenderReader();if($('v10ViewMode'))$('v10ViewMode').value=state.settings.displayMode==='both'||state.settings.displayMode==='side'?state.settings.displayMode:'toggle'};
+const v10OldSetPage=setV3Page;setV3Page=function(page){v10OldSetPage(page);if(page==='v10'){v10RenderGoals();v10RenderNovelPicker();v10RenderCorrections()}};
+$('v10Panel').addEventListener('click',()=>{});
+v10RenderGoals();v10RenderNovelPicker();v10RenderCorrections();
 
 // V7 continuous reading: trigger once when the reader reaches the end of a chapter.
 function v7MaybeAutoNext(){
@@ -1196,7 +1268,7 @@ async function v7CloudUpload(silent=false){
  if(!v7CloudUser||!v7Db||!v7Firebase)return;
  const {collection,doc,getDocs,setDoc,deleteDoc}=v7Firebase.dbMod;
  const uid=v7CloudUser.uid,chunkCol=collection(v7Db,'users',uid,'novelflow_chunks'),metaRef=doc(v7Db,'users',uid,'novelflow_meta','main');
- const payload={...state,backupVersion:8,product:'NovelFlow',cloudUpdatedAt:Date.now()};
+ const payload={...state,backupVersion:10,product:'NovelFlow',cloudUpdatedAt:Date.now()};
  const raw=JSON.stringify(payload),chunks=v7ChunkString(raw);
  if(chunks.length>1000)throw new Error('This library is too large for a single sync operation. Export a JSON backup and contact support for a larger-library workflow.');
  const existing=await getDocs(chunkCol);const keep=new Set(chunks.map((_,i)=>'part_'+String(i).padStart(4,'0')));
@@ -1235,5 +1307,6 @@ async function v7CloudSync(silent=false){
 
 })();
 </script>
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
 </body>
 </html>
