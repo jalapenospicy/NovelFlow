@@ -1,21 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="novelflow-build" content="V11-sticky-reader-tts-20261201">
+<meta name="novelflow-build" content="V11.5-tts-desktop-reader-20261201">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#172235">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>NovelFlow V11 — Sticky Navigation & Text to Speech</title>
+<title>NovelFlow V11.5 — Speech Fix & Desktop Reader</title>
 <style>
 :root{--bg:#f3f5f9;--panel:#fff;--ink:#202938;--muted:#748096;--line:#e5e9f0;--accent:#667eea;--accent2:#8b5cf6;--soft:#eef0ff;--reader:#fff;--shadow:0 10px 30px #1722350c;--radius:18px}
 [data-theme="dark"]{--bg:#101722;--panel:#182333;--ink:#e8edf5;--muted:#9ba9bc;--line:#2b394c;--accent:#9aa8ff;--accent2:#b49aff;--soft:#29334d;--reader:#182333;--shadow:0 10px 30px #0003}
 [data-theme="sepia"]{--bg:#eee6d6;--panel:#faf3e5;--ink:#45382b;--muted:#887967;--line:#e5d8c2;--accent:#a16c43;--accent2:#bd8a5b;--soft:#f0e3cf;--reader:#fbf3e5;--shadow:0 10px 30px #6543210c}
 [data-theme="amoled"]{--bg:#000;--panel:#090909;--ink:#f1f1f1;--muted:#999;--line:#242424;--accent:#a5b4fc;--accent2:#c4b5fd;--soft:#191927;--reader:#050505;--shadow:none}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:1180px;margin:auto;padding:16px 16px 90px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 18px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 6px 16px #667eea55}.top-actions{display:flex;gap:8px}.iconbtn,.secondary{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px}.hero{background:linear-gradient(120deg,#202f49,#3d4c76 60%,#7358a8);color:#fff;border-radius:24px;padding:24px;margin-bottom:16px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff22;border-radius:50%;right:-55px;top:-100px;box-shadow:0 0 0 28px #ffffff0a,0 0 0 58px #ffffff08}.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:10px;font-weight:800;opacity:.72}.hero h1{font-size:clamp(25px,5vw,38px);margin:8px 0 6px;letter-spacing:-1.2px}.hero p{margin:0;color:#dce4f5;max-width:620px;font-size:14px;line-height:1.6}.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:17px;margin-bottom:14px}.panel h2,.panel h3{margin:0 0 13px;font-size:15px;letter-spacing:-.2px}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:11px;font-weight:750;color:var(--muted);letter-spacing:.3px}.field input,.field select,.field textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:11px 12px;outline:none}.field textarea{min-height:120px;resize:vertical;line-height:1.5}.field in
-put:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}.row{display:flex;gap:8px}.row>*{min-width:0;flex:1}.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:white;padding:12px 15px;border-radius:12px;font-weight:750;box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 25%,transparent)}.primary:disabled{opacity:.55;cursor:wait}.wide{width:100%}.small{font-size:12px;padding:9px 11px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.status{padding:10px 12px;border-radius:11px;background:var(--soft);color:var(--ink);font-size:12px;line-height:1.45;margin-top:10px;min-height:38px}.status.error{background:#fff0f0;color:#a33}.status.ok{background:#eaf8f0;color:#176b43}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 9px;background:var(--soft);color:var(--ink);font-size:10px;font-weight:750}.tabs{display:flex;gap:6px;overflow:auto;padding-bottom:4px;margin-bottom:12px}.tab{white-space:nowrap;background:transparent;color:var(--muted);padding:9px 12px;border-radius:10px;font-size:12px;font-weight:750}.tab.active{background:var(--soft);color:var(--ink)}.reader-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.reader-title{font-size:20px;font-weight:850;letter-spacing:-.6px;margin:2px 0 5px}.reader-meta{color:var(--muted);font-size:11px}.reader-controls{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}.reader-controls button{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:11px}.reader{background:var(--reader);border:1px solid var(--line);border-radius:16px;padding:clamp(17px,4vw,32px);margin-top:15px;min-height:330px}.chapter-text{font-size:var(--reader-size,20px);line-height:var(--reader-line,2);font-family:var(--reader-font,Georgia,serif);white-space:normal;overflow-wrap:anywhere;text-align:var(--reader-al
-ign,left);max-width:var(--reader-width,760px);margin-left:auto;margin-right:auto}.chapter-text p{margin:0 0 var(--reader-paragraph-gap,1.4em)}.chapter-text .cn{color:var(--muted);font-size:.88em;border-left:2px solid var(--accent);padding-left:12px;margin:0 0 .6em}.chapter-text .translation{margin-bottom:1.35em}.empty{min-height:280px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:25px}.empty .symbol{font-size:36px;margin-bottom:8px}.bottom-nav{display:flex;justify-content:space-between;gap:8px;margin-top:15px}.bottom-nav button{flex:1}.listitem{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px}.listitem:last-child{border:0}.listitem strong{display:block;font-size:12px}.listitem small{color:var(--muted)}.linkbtn{background:none;color:var(--accent);padding:4px;font-size:11px;font-weight:750}.hidden{display:none!important}.range-row{display:flex;align-items:center;gap:8px}.range-row input{flex:1}.range-row span{font-size:11px;color:var(--muted);min-width:32px}.glossary-row{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin:7px 0}.glossary-row input{min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px}.notice{border:1px dashed var(--line);border-radius:12px;padding:11px;color:var(--muted);font-size:11px;line-height:1.55;margin-top:10px}.progress{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%}.footer{text-align:center;color:var(--muted);font-size:10px;padding:18px}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:1180px;margin:auto;padding:16px 16px 90px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 18px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 6px 16px #667eea55}.top-actions{display:flex;gap:8px}.iconbtn,.secondary{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px}.hero{background:linear-gradient(120deg,#202f49,#3d4c76 60%,#7358a8);color:#fff;border-radius:24px;padding:24px;margin-bottom:16px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff22;border-radius:50%;right:-55px;top:-100px;box-shadow:0 0 0 28px #ffffff0a,0 0 0 58px #ffffff08}.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:10px;font-weight:800;opacity:.72}.hero h1{font-size:clamp(25px,5vw,38px);margin:8px 0 6px;letter-spacing:-1.2px}.hero p{margin:0;color:#dce4f5;max-width:620px;font-size:14px;line-height:1.6}.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:17px;margin-bottom:14px}.panel h2,.panel h3{margin:0 0 13px;font-size:15px;letter-spacing:-.2px}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:11px;font-weight:750;color:var(--muted);letter-spacing:.3px}.field input,.field select,.field textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:11px 12px;outline:none}.field textarea{min-height:120px;resize:vertical;line-height:1.5}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}.row{display:flex;gap:8px}.row>*{min-width:0;flex:1}.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:white;padding:12px 15px;border-radius:12px;font-weight:750;box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 25%,transparent)}.primary:disabled{opacity:.55;cursor:wait}.wide{width:100%}.small{font-size:12px;padding:9px 11px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.status{padding:10px 12px;border-radius:11px;background:var(--soft);color:var(--ink);font-size:12px;line-height:1.45;margin-top:10px;min-height:38px}.status.error{background:#fff0f0;color:#a33}.status.ok{background:#eaf8f0;color:#176b43}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 9px;background:var(--soft);color:var(--ink);font-size:10px;font-weight:750}.tabs{display:flex;gap:6px;overflow:auto;padding-bottom:4px;margin-bottom:12px}.tab{white-space:nowrap;background:transparent;color:var(--muted);padding:9px 12px;border-radius:10px;font-size:12px;font-weight:750}.tab.active{background:var(--soft);color:var(--ink)}.reader-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.reader-title{font-size:20px;font-weight:850;letter-spacing:-.6px;margin:2px 0 5px}.reader-meta{color:var(--muted);font-size:11px}.reader-controls{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}.reader-controls button{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:11px}.reader{background:var(--reader);border:1px solid var(--line);border-radius:16px;padding:clamp(17px,4vw,32px);margin-top:15px;min-height:330px}.chapter-text{font-size:var(--reader-size,20px);line-height:var(--reader-line,2);font-family:var(--reader-font,Georgia,serif);white-space:normal;overflow-wrap:anywhere;text-align:var(--reader-align,left);max-width:var(--reader-width,760px);margin-left:auto;margin-right:auto}.chapter-text p{margin:0 0 var(--reader-paragraph-gap,1.4em)}.chapter-text .cn{color:var(--muted);font-size:.88em;border-left:2px solid var(--accent);padding-left:12px;margin:0 0 .6em}.chapter-text .translation{margin-bottom:1.35em}.empty{min-height:280px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:25px}.empty .symbol{font-size:36px;margin-bottom:8px}.bottom-nav{display:flex;justify-content:space-between;gap:8px;margin-top:15px}.bottom-nav button{flex:1}.listitem{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px}.listitem:last-child{border:0}.listitem strong{display:block;font-size:12px}.listitem small{color:var(--muted)}.linkbtn{background:none;color:var(--accent);padding:4px;font-size:11px;font-weight:750}.hidden{display:none!important}.range-row{display:flex;align-items:center;gap:8px}.range-row input{flex:1}.range-row span{font-size:11px;color:var(--muted);min-width:32px}.glossary-row{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin:7px 0}.glossary-row input{min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px}.notice{border:1px dashed var(--line);border-radius:12px;padding:11px;color:var(--muted);font-size:11px;line-height:1.55;margin-top:10px}.progress{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%}.footer{text-align:center;color:var(--muted);font-size:10px;padding:18px}
 @media(max-width:800px){.app{padding:10px 11px 80px}.layout{grid-template-columns:1fr}.hero{padding:20px}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sidebar .panel{margin:0}.reader-head{display:block}.reader-controls{justify-content:flex-start;margin-top:12px}.topbar{padding-bottom:12px}}
 @media(max-width:520px){.sidebar{display:block}.sidebar .panel{margin-bottom:12px}.top-actions .iconbtn{padding:9px}.brand{font-size:18px}.hero{border-radius:19px}.row.mobile-stack{flex-direction:column}.reader{padding:17px}.bottom-nav button{font-size:11px;padding:10px 6px}}
 
@@ -256,8 +254,7 @@ ign,left);max-width:var(--reader-width,760px);margin-left:auto;margin-right:auto
 
 /* V10 workspace and responsive comparison layout */
 .v10-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.v10-card{border:1px solid var(--line);border-radius:16px;padding:15px;background:var(--bg);min-width:0}.v10-card-head{display:flex;gap:10px;align-items:center;margin-bottom:12px}.v10-card-head>span{font-size:24px}.v10-card-head b,.v10-card-head small{display:block}.v10-card-head small{font-size:10px;color:var(--muted);margin-top:3px}.v10-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.v10-stats>div{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px}.v10-stats strong,.v10-stats small{display:block}.v10-stats strong{font-size:19px}.v10-stats small{font-size:9px;color:var(--muted)}.v10-reader-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.v10-reader-tools select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px}.v10-edit-wrap textarea{width:100%;min-height:220px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;line-height:1.6}.v10-compare-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-bottom:1px solid var(--line);padding:0 0 14px;margin-bottom:14px}.v10-original{color:var(--muted);font-size:.88em;border-left:2px solid var(--accent);padding-left:12px;line-height:1.8}.v10-translated{line-height:1.8}.v10-compare-results{margin-top:12px;display:grid;gap:10px}.v10-compare-results article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;line-height:1.55}.v10-compare-results b{display:block;margin-bottom:5px}.v10-correction-row{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0;font-size:11px}.v10-correction-row button{background:var(--soft);color:var(--ink);border-radius:8px;padding:5px 8px}.v10-grid .field textarea{min-height:75px}.v10-grid .row input{min-width:0;width:50%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}.v10-grid .field input,.v10-grid .field select{background:var(--panel)}
-body[data-v3-page="v10"] #homeDashboard{display:none!important}body[data-v3-page="v10"] .v3-page-section{display:none!important}body[data-v3
--page="v10"] #v10Panel{display:block!important}body[data-v3-page="v10"] .sidebar{display:none!important}body[data-v3-page="v10"] .hero{display:none!important}
+body[data-v3-page="v10"] #homeDashboard{display:none!important}body[data-v3-page="v10"] .v3-page-section{display:none!important}body[data-v3-page="v10"] #v10Panel{display:block!important}body[data-v3-page="v10"] .sidebar{display:none!important}body[data-v3-page="v10"] .hero{display:none!important}
 @media(max-width:800px){.v10-grid{grid-template-columns:1fr}.v10-compare-row{grid-template-columns:1fr;gap:7px}.v10-stats strong{font-size:17px}}
 
 
@@ -288,6 +285,42 @@ body:not([data-v3-page="home"]) #v7TopAccountPanel{display:none!important}
 .v11-tts-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.v11-tts-controls select{min-width:0;width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font-size:11px}.v11-rate{grid-column:1/-1;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px}.v11-rate input{flex:1;min-width:0;accent-color:var(--accent)}.v11-rate strong{color:var(--ink);min-width:32px}.v11-tts-actions{display:flex;gap:7px;margin-top:9px}.v11-tts-actions button{flex:1}.v11-tts-progress{height:3px;background:var(--line);border-radius:5px;margin-top:10px;overflow:hidden}.v11-tts-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}
 @media(max-width:800px){body[data-v3-page="reader"] .bottom-nav.v6-reader-nav{position:fixed;display:flex;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));width:auto;z-index:10009;margin:0;padding:7px;background:color-mix(in srgb,var(--panel) 96%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #0002;gap:6px}.bottom-nav.v6-reader-nav button{min-height:42px;padding:9px 5px;font-size:11px}.app{padding-bottom:calc(160px + env(safe-area-inset-bottom))}.v11-tts{padding:11px}.v11-tts-controls{gap:7px}}
 @media(min-width:801px){body[data-v3-page="reader"] .bottom-nav.v6-reader-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;width:min(560px,calc(100vw - 40px));z-index:10009;margin:0;padding:8px 10px;background:color-mix(in srgb,var(--panel) 96%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #0002}}
+
+
+/* V11.5: tablet and desktop reading workspace */
+@media (min-width:801px){
+ .app{max-width:1500px;padding:24px 28px 110px}
+ .topbar{padding-bottom:22px}
+ .layout{grid-template-columns:minmax(270px,320px) minmax(0,1fr);gap:22px}
+ .reader-panel{min-width:0;padding:24px}
+ body[data-v3-page="reader"] .app{max-width:1420px}
+ body[data-v3-page="reader"] .layout{display:block;max-width:1120px;margin:0 auto}
+ body[data-v3-page="reader"] .reader-panel{padding:28px 34px}
+ body[data-v3-page="reader"] .reader{padding:42px clamp(36px,7vw,100px);margin-top:20px;min-height:65vh;border-radius:20px}
+ body[data-v3-page="reader"] .chapter-text{max-width:min(var(--reader-width,820px),100%);font-size:clamp(19px,var(--reader-size,20px),25px);line-height:1.95}
+ body[data-v3-page="reader"] .reader-head{align-items:center;margin-bottom:14px}
+ body[data-v3-page="reader"] .reader-title{font-size:24px}
+ body[data-v3-page="reader"] .reader-controls{justify-content:flex-end;max-width:420px}
+ body[data-v3-page="reader"] .v11-tts{max-width:900px;margin:18px auto;padding:16px 18px}
+ body[data-v3-page="reader"] .v11-tts-controls{grid-template-columns:minmax(180px,1fr) minmax(180px,1fr) minmax(220px,1.3fr);align-items:center}
+ body[data-v3-page="reader"] .v11-rate{grid-column:auto}
+ body[data-v3-page="reader"] .v6-reader-nav{width:min(620px,calc(100vw - 64px));bottom:22px}
+ body[data-v3-page="reader"] .v6-reader-nav button{min-height:48px;font-size:13px}
+ .v3-bottom-nav{display:none!important}
+}
+@media (min-width:801px) and (max-width:1100px){
+ .app{padding:18px 18px 105px}
+ body[data-v3-page="reader"] .reader-panel{padding:20px}
+ body[data-v3-page="reader"] .reader{padding:30px 28px}
+ body[data-v3-page="reader"] .reader-controls{max-width:300px}
+}
+@media (min-width:1101px){
+ body[data-v3-page="reader"] .reader-panel{padding:32px 42px}
+ body[data-v3-page="reader"] .reader{padding:48px 80px}
+}
+.v11-tts .v11-tts-actions button:disabled{opacity:.45;cursor:not-allowed}
+.v11-tts .v11-tts-actions button{min-height:40px}
+.v11-tts-status-live{font-weight:650}
 
 </style>
 </head>
@@ -542,7 +575,7 @@ body:not([data-v3-page="home"]) #v7TopAccountPanel{display:none!important}
         </div>
       </section>
 
-      <section class="panel v3-page-section v8-updates-panel" data-page="updates" id="updatesPanel"><div class="v11-release-card"><div class="v8-release-top"><strong>V11 · Sticky Navigation & Text to Speech</strong><span class="pill">Latest</span></div><ul><li>Previous, Top and Next chapter controls remain visible while scrolling in the Read section, positioned above the mobile bottom navigation.</li><li>Added device-native text-to-speech for translated text, original text, or both.</li><li>Speech controls include language selection, playback speed, pause/resume, stop and progress.</li></ul><p class="hint">Speech voices are supplied by the browser and Android device. Availability and voice quality depend on installed system voices and browser support.</p></div>
+      <section class="panel v3-page-section v8-updates-panel" data-page="updates" id="updatesPanel"><div class="v11-release-card"><div class="v8-release-top"><strong>V11.5 · Speech Reliability & Desktop Reader</strong><span class="pill">Latest</span></div><ul><li>Previous, Top and Next chapter controls remain visible while scrolling in the Read section, positioned above the mobile bottom navigation.</li><li>Added device-native text-to-speech for translated text, original text, or both.</li><li>Speech controls include language selection, playback speed, pause/resume, stop and progress.</li><li>Rebuilt text-to-speech with shorter utterance segments, delayed voice-list handling, voice-language matching, playback recovery and clearer error status.</li><li>Refined tablet and desktop reading layout with a wider, centred reading workspace, improved text measure, spacing and responsive controls.</li></ul><p class="hint">Speech voices are supplied by the browser and Android device. Availability and voice quality depend on installed system voices and browser support.</p></div>
         <div class="eyebrow">VERSION NOTES</div><h2>What's new in NovelFlow V10.5</h2>
         <p class="hint">A dedicated change log for every release. This page records what was added, improved, changed or removed.</p>
         <div class="v8-release-card"><div class="v8-release-top"><strong>V10.5 · Mobile layout refinement</strong><span class="pill">Current</span></div><div class="v8-change-grid">
@@ -1370,53 +1403,47 @@ async function v7CloudSync(silent=false){
 })();
 </script>
 <script>
-// NovelFlow V11: persistent chapter navigation and device-native text-to-speech.
+// NovelFlow V11.5: resilient chunked speech synthesis for desktop, tablet and Android browsers.
 (function(){
  const $=id=>document.getElementById(id);
- let chunks=[],chunkIndex=0,active=false;
- const synth=window.speechSynthesis;
- function status(t){const e=$('v11TtsStatus');if(e)e.textContent=t}
- function buttons(playing){$('v11TtsPlay').disabled=playing;$('v11TtsPause').disabled=!playing;$('v11TtsStop').disabled=!playing}
- function cleanSpeech(t){return String(t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()}
- function selectedText(){
-  const mode=$('v11TtsSource').value;
-  const original=cleanSpeech(currentText), translated=cleanSpeech(currentTranslation);
-  if(mode==='original')return original;
-  if(mode==='both')return [original,translated].filter(Boolean).join('. ');
-  return translated||original;
+ const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
+ let parts=[],partIndex=0,playing=false,paused=false,runToken=0,watchdog=null,voiceCache=[];
+ const status=t=>{const el=$('v11TtsStatus');if(el){el.textContent=t;el.classList.add('v11-tts-status-live')}};
+ function controls(){const p=$('v11TtsPlay'),q=$('v11TtsPause'),z=$('v11TtsStop');if(p)p.disabled=playing&&!paused;if(q){q.disabled=!playing;q.textContent=paused?'▶ Resume':'Ⅱ Pause'}if(z)z.disabled=!playing}
+ function progress(){const el=$('v11TtsProgress');if(el)el.style.width=(parts.length?Math.min(100,partIndex/parts.length*100):0)+'%'}
+ function plain(t){const d=document.createElement('div');d.innerHTML=String(t||'');return (d.textContent||d.innerText||'').replace(/[\u00a0\t]+/g,' ').replace(/\s+/g,' ').trim()}
+ function selectedText(){const mode=$('v11TtsSource')?.value||'translation';const original=plain(typeof currentText!=='undefined'?currentText:'');const translated=plain(typeof currentTranslation!=='undefined'?currentTranslation:'');if(mode==='original')return original;if(mode==='both')return [original,translated].filter(Boolean).join('. ');return translated||original}
+ // Keep each utterance short: browsers commonly truncate or silently drop very long utterances.
+ function makeParts(text){const sentences=text.match(/[^.!?。！？\n]+[.!?。！？]?/gu)||[text];const out=[];let buf='';const max=220;for(let sentence of sentences){sentence=sentence.trim();if(!sentence)continue;while(sentence.length>max){let cut=sentence.lastIndexOf(' ',max);if(cut<Math.floor(max*.45))cut=max;out.push(sentence.slice(0,cut).trim());sentence=sentence.slice(cut).trim()}if(buf&&(buf.length+sentence.length+1)>max){out.push(buf);buf=''}buf=buf?buf+' '+sentence:sentence}if(buf)out.push(buf);return out.filter(Boolean)}
+ function languageFor(text){const choice=$('v11TtsLanguage')?.value||'auto';if(choice!=='auto')return choice;if(/[\u3040-\u30ff]/.test(text))return 'ja-JP';if(/[\u4e00-\u9fff]/.test(text))return 'zh-CN';if(/[\u0E00-\u0E7F]/.test(text))return 'th-TH';if(/[\u0600-\u06FF]/.test(text))return 'ar-SA';if(/[\u0400-\u04FF]/.test(text))return 'ru-RU';return 'en-US'}
+ function findVoice(lang){voiceCache=synth?.getVoices?.()||voiceCache;const exact=voiceCache.find(v=>v.lang?.toLowerCase()===lang.toLowerCase());return exact||voiceCache.find(v=>v.lang?.slice(0,2).toLowerCase()===lang.slice(0,2).toLowerCase())||null}
+ function clearWatch(){if(watchdog){clearTimeout(watchdog);watchdog=null}}
+ function finish(message){clearWatch();playing=false;paused=false;controls();progress();if(message)status(message)}
+ function speakCurrent(token){if(!playing||token!==runToken)return;if(partIndex>=parts.length){finish('Finished · Ready to listen again');return}if(!synth){finish('Speech synthesis is unavailable in this browser. Try Chrome or Edge.');return}
+  const text=parts[partIndex],lang=languageFor(text);let utter;
+  try{utter=new SpeechSynthesisUtterance(text);utter.lang=lang;utter.rate=Number($('v11TtsRate')?.value||1);const voice=findVoice(lang);if(voice)utter.voice=voice;
+   utter.onstart=()=>{if(token!==runToken)return;clearWatch();status('Playing '+(partIndex+1)+' of '+parts.length+' · '+(voice?voice.name:lang));controls();progress()};
+   utter.onend=()=>{if(token!==runToken)return;clearWatch();partIndex++;progress();speakCurrent(token)};
+   utter.onerror=e=>{if(token!==runToken)return;clearWatch();if(e.error==='canceled'||e.error==='interrupted')return;finish('Speech error: '+(e.error||'voice unavailable')+'. Try another language/voice or reload the page.')};
+   // Some browser engines fail to dispatch onstart/onend; detect a stalled utterance.
+   watchdog=setTimeout(()=>{if(token!==runToken||paused)return;try{synth.cancel()}catch(_){};finish('Speech stalled. This browser or selected voice stopped responding. Try Chrome/Edge or another voice.')},Math.max(18000,Math.min(90000,text.length*260)));
+   synth.speak(utter);
+  }catch(err){finish('Could not start speech: '+(err.message||'speech engine error'))}
  }
- function splitSpeech(t){
-  const paras=String(t).split(/(?<=[.!?。！？])\s+|\n+/).map(x=>x.trim()).filter(Boolean);
-  const out=[];for(const p of paras){if(p.length<1800){out.push(p);continue}for(let i=0;i<p.length;i+=1400)out.push(p.slice(i,i+1400))}return out;
+ function play(){if(!synth){status('This browser does not support speech synthesis. Open NovelFlow in Chrome or Edge.');return}const text=selectedText();if(!text){status('Load a chapter with readable text first.');return}stop(false);parts=makeParts(text);partIndex=0;playing=true;paused=false;runToken++;const token=runToken;controls();progress();status('Preparing speech · '+parts.length+' short sections');
+  // Voice lists load asynchronously on several browsers. Wait briefly, then continue with browser defaults.
+  voiceCache=synth.getVoices?.()||[];let started=false;const begin=()=>{if(started||token!==runToken)return;started=true;clearTimeout(voiceWait);speakCurrent(token)};const voiceWait=setTimeout(begin,900);if(voiceCache.length)begin();else{const old=synth.onvoiceschanged;synth.onvoiceschanged=()=>{voiceCache=synth.getVoices?.()||[];if(old&&old!==synth.onvoiceschanged)try{old()}catch(_){};begin()}}
  }
- function languageFor(text){const choice=$('v11TtsLanguage').value;if(choice!=='auto')return choice;if(/[\u4e00-\u9fff]/.test(text))return 'zh-CN';if(/[\u3040-\u30ff]/.test(text))return 'ja-JP';return 'en-US'}
- function updateProgress(){ $('v11TtsProgress').style.width=(chunks.length?Math.min(100,chunkIndex/chunks.length*100):0)+'%'}
- function speakNext(){
-  if(!active||chunkIndex>=chunks.length){active=false;buttons(false);updateProgress();status('Finished · Ready to listen again');return}
-  const utter=new SpeechSynthesisUtterance(chunks[chunkIndex]);utter.lang=languageFor(chunks[chunkIndex]);utter.rate=Number($('v11TtsRate').value||1);
-  const voices=synth.getVoices();const match=voices.find(v=>v.lang.toLowerCase()===utter.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(utter.lang.slice(0,2).toLowerCase()));if(match)utter.voice=match;
-  utter.onstart=()=>{status('Reading part '+(chunkIndex+1)+' of '+chunks.length+' · '+utter.lang);buttons(true);updateProgress()};
-  utter.onend=()=>{chunkIndex++;updateProgress();speakNext()};
-  utter.onerror=e=>{active=false;buttons(false);status('Speech stopped: '+(e.error||'voice unavailable'))};
-  synth.speak(utter);
- }
- function play(){
-  if(!('speechSynthesis' in window)){status('Text-to-speech is not supported by this browser. Try Chrome or Android system text-to-speech.');return}
-  const text=selectedText();if(!text){status('Load a chapter with text before using Listen.');return}
-  synth.cancel();chunks=splitSpeech(text);chunkIndex=0;active=true;buttons(true);speakNext();
- }
- $('v11TtsPlay').addEventListener('click',play);
- $('v11TtsPause').addEventListener('click',()=>{if(!synth)return;if(synth.paused){synth.resume();status('Reading resumed')}else{synth.pause();status('Paused · Tap Resume to continue')} });
- $('v11TtsPause').addEventListener('click',()=>{$('v11TtsPause').textContent=synth&&synth.paused?'▶ Resume':'Ⅱ Pause'});
- $('v11TtsStop').addEventListener('click',()=>{if(synth)synth.cancel();active=false;chunks=[];chunkIndex=0;buttons(false);$('v11TtsProgress').style.width='0%';$('v11TtsPause').textContent='Ⅱ Pause';status('Stopped')});
- $('v11TtsRate').addEventListener('input',e=>$('v11TtsRateLabel').textContent=Number(e.target.value).toFixed(1)+'×');
- $('v11TtsSource').addEventListener('change',()=>{if(active){synth.cancel();active=false;buttons(false);status('Text selection changed · Tap Play to restart')}});
- $('v11TtsLanguage').addEventListener('change',()=>{if(active){synth.cancel();active=false;buttons(false);status('Voice selection changed · Tap Play to restart')}});
- if(synth)synth.onvoiceschanged=()=>{};
- const originalSetCurrent=window.setCurrent;
- // setCurrent is a function declaration in the app scope; hook the active reader's chapter-change event via DOM observation.
- const reader=$('reader');if(reader&&window.MutationObserver){new MutationObserver(()=>{if(active&&synth){synth.cancel();active=false;buttons(false);status('Chapter changed · Tap Play to listen to the new chapter')}}).observe(reader,{childList:true,subtree:true})}
- window.addEventListener('pagehide',()=>{if(synth)synth.cancel()});
+ function stop(show=true){runToken++;clearWatch();if(synth)try{synth.cancel()}catch(_){};playing=false;paused=false;parts=[];partIndex=0;controls();progress();if(show)status('Stopped')}
+ $('v11TtsPlay')?.addEventListener('click',play);
+ $('v11TtsPause')?.addEventListener('click',()=>{if(!synth||!playing)return;if(paused){try{synth.resume();paused=false;status('Playback resumed')}catch(e){status('Could not resume speech. Press Play to restart.')} }else{try{synth.pause();paused=true;status('Paused')}catch(e){status('Pause is not supported by this browser.')}}controls()});
+ $('v11TtsStop')?.addEventListener('click',()=>stop(true));
+ $('v11TtsRate')?.addEventListener('input',e=>{const label=$('v11TtsRateLabel');if(label)label.textContent=Number(e.target.value).toFixed(1)+'×'});
+ ['v11TtsSource','v11TtsLanguage'].forEach(id=>$(id)?.addEventListener('change',()=>{if(playing)stop(false);status('Selection updated · Press Play to start') }));
+ if(synth){voiceCache=synth.getVoices?.()||[];synth.addEventListener?.('voiceschanged',()=>{voiceCache=synth.getVoices?.()||[]})}
+ const reader=$('reader');if(reader&&window.MutationObserver)new MutationObserver(()=>{if(playing)stop(false)}).observe(reader,{childList:true,subtree:true});
+ window.addEventListener('pagehide',()=>stop(false));document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&!paused){try{synth.pause();paused=true;controls();status('Paused while page is in background')}catch(_){}}});
+ controls();
 })();
 </script>
 <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
