@@ -1,21 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="novelflow-build" content="V10.0-smart-reading-translation-library-20261201">
+<meta name="novelflow-build" content="V10.5-mobile-refinement-20261201">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#172235">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>NovelFlow V10 — Smart Reading, Translation Studio & Library Intelligence</title>
+<title>NovelFlow V10.5 — Refined Mobile Reading Experience</title>
 <style>
 :root{--bg:#f3f5f9;--panel:#fff;--ink:#202938;--muted:#748096;--line:#e5e9f0;--accent:#667eea;--accent2:#8b5cf6;--soft:#eef0ff;--reader:#fff;--shadow:0 10px 30px #1722350c;--radius:18px}
 [data-theme="dark"]{--bg:#101722;--panel:#182333;--ink:#e8edf5;--muted:#9ba9bc;--line:#2b394c;--accent:#9aa8ff;--accent2:#b49aff;--soft:#29334d;--reader:#182333;--shadow:0 10px 30px #0003}
 [data-theme="sepia"]{--bg:#eee6d6;--panel:#faf3e5;--ink:#45382b;--muted:#887967;--line:#e5d8c2;--accent:#a16c43;--accent2:#bd8a5b;--soft:#f0e3cf;--reader:#fbf3e5;--shadow:0 10px 30px #6543210c}
 [data-theme="amoled"]{--bg:#000;--panel:#090909;--ink:#f1f1f1;--muted:#999;--line:#242424;--accent:#a5b4fc;--accent2:#c4b5fd;--soft:#191927;--reader:#050505;--shadow:none}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:1180px;margin:auto;padding:16px 16px 90px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 18px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 6px 16px #667eea55}.top-actions{display:flex;gap:8px}.iconbtn,.secondary{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px}.hero{background:linear-gradient(120deg,#202f49,#3d4c76 60%,#7358a8);color:#fff;border-radius:24px;padding:24px;margin-bottom:16px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff22;border-radius:50%;right:-55px;top:-100px;box-shadow:0 0 0 28px #ffffff0a,0 0 0 58px #ffffff08}.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:10px;font-weight:800;opacity:.72}.hero h1{font-size:clamp(25px,5vw,38px);margin:8px 0 6px;letter-spacing:-1.2px}.hero p{margin:0;color:#dce4f5;max-width:620px;font-size:14px;line-height:1.6}.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:17px;margin-bottom:14px}.panel h2,.panel h3{margin:0 0 13px;font-size:15px;letter-spacing:-.2px}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:11px;font-weight:750;color:var(--muted);letter-spacing:.3px}.field input,.field select,.field textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:11px 12px;outline:none}.field textarea{min-height:120px;resize:vertical;line-height:1.5}.field in
-put:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}.row{display:flex;gap:8px}.row>*{min-width:0;flex:1}.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:white;padding:12px 15px;border-radius:12px;font-weight:750;box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 25%,transparent)}.primary:disabled{opacity:.55;cursor:wait}.wide{width:100%}.small{font-size:12px;padding:9px 11px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.status{padding:10px 12px;border-radius:11px;background:var(--soft);color:var(--ink);font-size:12px;line-height:1.45;margin-top:10px;min-height:38px}.status.error{background:#fff0f0;color:#a33}.status.ok{background:#eaf8f0;color:#176b43}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 9px;background:var(--soft);color:var(--ink);font-size:10px;font-weight:750}.tabs{display:flex;gap:6px;overflow:auto;padding-bottom:4px;margin-bottom:12px}.tab{white-space:nowrap;background:transparent;color:var(--muted);padding:9px 12px;border-radius:10px;font-size:12px;font-weight:750}.tab.active{background:var(--soft);color:var(--ink)}.reader-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.reader-title{font-size:20px;font-weight:850;letter-spacing:-.6px;margin:2px 0 5px}.reader-meta{color:var(--muted);font-size:11px}.reader-controls{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}.reader-controls button{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:11px}.reader{background:var(--reader);border:1px solid var(--line);border-radius:16px;padding:clamp(17px,4vw,32px);margin-top:15px;min-height:330px}.chapter-text{font-size:var(--reader-size,20px);line-height:var(--reader-line,2);font-family:var(--reader-font,Georgia,serif);white-space:normal;overflow-wrap:anywhere;text-align:var(--reader-al
-ign,left);max-width:var(--reader-width,760px);margin-left:auto;margin-right:auto}.chapter-text p{margin:0 0 var(--reader-paragraph-gap,1.4em)}.chapter-text .cn{color:var(--muted);font-size:.88em;border-left:2px solid var(--accent);padding-left:12px;margin:0 0 .6em}.chapter-text .translation{margin-bottom:1.35em}.empty{min-height:280px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:25px}.empty .symbol{font-size:36px;margin-bottom:8px}.bottom-nav{display:flex;justify-content:space-between;gap:8px;margin-top:15px}.bottom-nav button{flex:1}.listitem{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px}.listitem:last-child{border:0}.listitem strong{display:block;font-size:12px}.listitem small{color:var(--muted)}.linkbtn{background:none;color:var(--accent);padding:4px;font-size:11px;font-weight:750}.hidden{display:none!important}.range-row{display:flex;align-items:center;gap:8px}.range-row input{flex:1}.range-row span{font-size:11px;color:var(--muted);min-width:32px}.glossary-row{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin:7px 0}.glossary-row input{min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px}.notice{border:1px dashed var(--line);border-radius:12px;padding:11px;color:var(--muted);font-size:11px;line-height:1.55;margin-top:10px}.progress{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%}.footer{text-align:center;color:var(--muted);font-size:10px;padding:18px}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:1180px;margin:auto;padding:16px 16px 90px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 18px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 6px 16px #667eea55}.top-actions{display:flex;gap:8px}.iconbtn,.secondary{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px}.hero{background:linear-gradient(120deg,#202f49,#3d4c76 60%,#7358a8);color:#fff;border-radius:24px;padding:24px;margin-bottom:16px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff22;border-radius:50%;right:-55px;top:-100px;box-shadow:0 0 0 28px #ffffff0a,0 0 0 58px #ffffff08}.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:10px;font-weight:800;opacity:.72}.hero h1{font-size:clamp(25px,5vw,38px);margin:8px 0 6px;letter-spacing:-1.2px}.hero p{margin:0;color:#dce4f5;max-width:620px;font-size:14px;line-height:1.6}.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:17px;margin-bottom:14px}.panel h2,.panel h3{margin:0 0 13px;font-size:15px;letter-spacing:-.2px}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:11px;font-weight:750;color:var(--muted);letter-spacing:.3px}.field input,.field select,.field textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:11px 12px;outline:none}.field textarea{min-height:120px;resize:vertical;line-height:1.5}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}.row{display:flex;gap:8px}.row>*{min-width:0;flex:1}.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:white;padding:12px 15px;border-radius:12px;font-weight:750;box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 25%,transparent)}.primary:disabled{opacity:.55;cursor:wait}.wide{width:100%}.small{font-size:12px;padding:9px 11px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.status{padding:10px 12px;border-radius:11px;background:var(--soft);color:var(--ink);font-size:12px;line-height:1.45;margin-top:10px;min-height:38px}.status.error{background:#fff0f0;color:#a33}.status.ok{background:#eaf8f0;color:#176b43}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 9px;background:var(--soft);color:var(--ink);font-size:10px;font-weight:750}.tabs{display:flex;gap:6px;overflow:auto;padding-bottom:4px;margin-bottom:12px}.tab{white-space:nowrap;background:transparent;color:var(--muted);padding:9px 12px;border-radius:10px;font-size:12px;font-weight:750}.tab.active{background:var(--soft);color:var(--ink)}.reader-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.reader-title{font-size:20px;font-weight:850;letter-spacing:-.6px;margin:2px 0 5px}.reader-meta{color:var(--muted);font-size:11px}.reader-controls{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}.reader-controls button{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:11px}.reader{background:var(--reader);border:1px solid var(--line);border-radius:16px;padding:clamp(17px,4vw,32px);margin-top:15px;min-height:330px}.chapter-text{font-size:var(--reader-size,20px);line-height:var(--reader-line,2);font-family:var(--reader-font,Georgia,serif);white-space:normal;overflow-wrap:anywhere;text-align:var(--reader-align,left);max-width:var(--reader-width,760px);margin-left:auto;margin-right:auto}.chapter-text p{margin:0 0 var(--reader-paragraph-gap,1.4em)}.chapter-text .cn{color:var(--muted);font-size:.88em;border-left:2px solid var(--accent);padding-left:12px;margin:0 0 .6em}.chapter-text .translation{margin-bottom:1.35em}.empty{min-height:280px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:25px}.empty .symbol{font-size:36px;margin-bottom:8px}.bottom-nav{display:flex;justify-content:space-between;gap:8px;margin-top:15px}.bottom-nav button{flex:1}.listitem{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px}.listitem:last-child{border:0}.listitem strong{display:block;font-size:12px}.listitem small{color:var(--muted)}.linkbtn{background:none;color:var(--accent);padding:4px;font-size:11px;font-weight:750}.hidden{display:none!important}.range-row{display:flex;align-items:center;gap:8px}.range-row input{flex:1}.range-row span{font-size:11px;color:var(--muted);min-width:32px}.glossary-row{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin:7px 0}.glossary-row input{min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px}.notice{border:1px dashed var(--line);border-radius:12px;padding:11px;color:var(--muted);font-size:11px;line-height:1.55;margin-top:10px}.progress{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%}.footer{text-align:center;color:var(--muted);font-size:10px;padding:18px}
 @media(max-width:800px){.app{padding:10px 11px 80px}.layout{grid-template-columns:1fr}.hero{padding:20px}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sidebar .panel{margin:0}.reader-head{display:block}.reader-controls{justify-content:flex-start;margin-top:12px}.topbar{padding-bottom:12px}}
 @media(max-width:520px){.sidebar{display:block}.sidebar .panel{margin-bottom:12px}.top-actions .iconbtn{padding:9px}.brand{font-size:18px}.hero{border-radius:19px}.row.mobile-stack{flex-direction:column}.reader{padding:17px}.bottom-nav button{font-size:11px;padding:10px 6px}}
 
@@ -256,14 +254,33 @@ ign,left);max-width:var(--reader-width,760px);margin-left:auto;margin-right:auto
 
 /* V10 workspace and responsive comparison layout */
 .v10-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.v10-card{border:1px solid var(--line);border-radius:16px;padding:15px;background:var(--bg);min-width:0}.v10-card-head{display:flex;gap:10px;align-items:center;margin-bottom:12px}.v10-card-head>span{font-size:24px}.v10-card-head b,.v10-card-head small{display:block}.v10-card-head small{font-size:10px;color:var(--muted);margin-top:3px}.v10-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.v10-stats>div{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px}.v10-stats strong,.v10-stats small{display:block}.v10-stats strong{font-size:19px}.v10-stats small{font-size:9px;color:var(--muted)}.v10-reader-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.v10-reader-tools select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px}.v10-edit-wrap textarea{width:100%;min-height:220px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;line-height:1.6}.v10-compare-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-bottom:1px solid var(--line);padding:0 0 14px;margin-bottom:14px}.v10-original{color:var(--muted);font-size:.88em;border-left:2px solid var(--accent);padding-left:12px;line-height:1.8}.v10-translated{line-height:1.8}.v10-compare-results{margin-top:12px;display:grid;gap:10px}.v10-compare-results article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;line-height:1.55}.v10-compare-results b{display:block;margin-bottom:5px}.v10-correction-row{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0;font-size:11px}.v10-correction-row button{background:var(--soft);color:var(--ink);border-radius:8px;padding:5px 8px}.v10-grid .field textarea{min-height:75px}.v10-grid .row input{min-width:0;width:50%;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}.v10-grid .field input,.v10-grid .field select{background:var(--panel)}
-body[data-v3-page="v10"] #homeDashboard{display:none!important}body[data-v3-page="v10"] .v3-page-section{display:none!important}body[data-v3-page="v10"] #v10Panel{display:block!imp
-ortant}body[data-v3-page="v10"] .sidebar{display:none!important}body[data-v3-page="v10"] .hero{display:none!important}
+body[data-v3-page="v10"] #homeDashboard{display:none!important}body[data-v3-page="v10"] .v3-page-section{display:none!important}body[data-v3-page="v10"] #v10Panel{display:block!important}body[data-v3-page="v10"] .sidebar{display:none!important}body[data-v3-page="v10"] .hero{display:none!important}
 @media(max-width:800px){.v10-grid{grid-template-columns:1fr}.v10-compare-row{grid-template-columns:1fr;gap:7px}.v10-stats strong{font-size:17px}}
+
+
+/* V10.5 — mobile-first visual and navigation refinement */
+:root{--accent:#477f86;--accent2:#647caa;--soft:#eaf1f2;--line:#e2e9eb}
+[data-theme="dark"]{--accent:#8fc2c2;--accent2:#a5b7df;--soft:#25383d;--line:#30424a}
+[data-theme="sepia"]{--accent:#718b78;--accent2:#a38b70;--soft:#e9e6d8}
+.v7-cloud-top{padding:8px 11px!important;gap:6px 10px!important;border-radius:13px!important;box-shadow:none!important}
+.v7-cloud-top-copy>.eyebrow{font-size:8px!important}.v7-cloud-top-copy>strong{font-size:12px!important}.v7-cloud-state{font-size:10px!important;margin:2px 0!important}.v7-cloud-top-copy .hint{font-size:9px!important}.v7-cloud-top-actions{gap:5px!important}.v7-cloud-top-actions button{font-size:10px!important;padding:7px 9px!important;min-height:32px!important}.v7-cloud-top-status{font-size:9px!important;padding-top:5px!important}
+body:not([data-v3-page="home"]) #v7TopAccountPanel{display:none!important}
+.v105-latest-card{margin-top:13px;padding:13px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(135deg,var(--soft),var(--panel))}
+.v105-section-kicker{font-size:9px;font-weight:850;letter-spacing:1.3px;color:var(--muted);margin-bottom:9px}.v105-latest-content{display:flex;align-items:center;gap:11px;min-height:58px}.v105-latest-content strong{display:block;font-size:14px}.v105-latest-content .hint{margin:3px 0 0}.v105-book-cover{width:46px;height:58px;flex:0 0 46px;border-radius:8px;background:linear-gradient(145deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-size:21px;box-shadow:0 4px 10px #0002}.v105-add-details{margin:10px 0 14px;border:1px solid var(--line);border-radius:13px;background:var(--bg);padding:0 11px}.v105-add-details>summary{cursor:pointer;list-style:none;padding:12px 2px;font-weight:800;font-size:12px;color:var(--accent)}.v105-add-details>summary::-webkit-details-marker{display:none}.v105-add-details[open]>summary{border-bottom:1px solid var(--line)}.v105-add-details .library-create{margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.v105-add-details .library-create button{grid-column:1/-1}.library-actions{align-self:center}.library-actions button{white-space:nowrap}.library-heading{align-items:center}.v5-library-tools{margin-top:10px}.v105-queue{padding:0!important;overflow:hidden}.v105-queue>details>summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;list-style:none;cursor:pointer;padding:13px;font-weight:800;font-size:12px}.v105-queue>details>summary::-webkit-details-marker{display:none}.v105-queue>details>summary:after{content:'＋';margin-left:auto;color:var(--accent)}.v105-queue>details[open]>summary:after{content:'−'}.v105-queue>details>summary small{display:block;width:100%;font-size:10px;font-weight:500;color:var(--muted)}.v105-queue .v8-queue-head,.v105-queue .v8-queue-form,.v105-queue>details>.v9-queue-tools,.v105-queue .v8-queue-list{margin-left:13px;margin-right:13px}.v105-queue .v8-queue-head{margin-top:4px}.v105-queue .v8-queue-list{padding-bottom:12px}
+.v6-reader-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}.v6-reader-nav button{min-width:0;white-space:nowrap;font-size:11px!important;padding:10px 4px!important}.reader{scroll-behavior:smooth;overscroll-behavior:contain}.v8-queue{margin-top:13px}
+.v105-tool-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}.v105-tool-shortcuts button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}.v105-tool-shortcuts button span{font-size:21px}.v105-tool-shortcuts button b{font-size:12px}.v105-tool-shortcuts button small{font-size:10px;line-height:1.4;color:var(--muted)}
+/* De-clutter Studio and More while retaining all controls */
+#studioPanel,#translationStudioPanel,#settingsPanel,#notesPanel,#tipsPanel,#v10Panel{border-radius:17px}
+#studioPanel .field,#settingsPanel .field{margin:9px 0}#studioPanel .notice{font-size:10px;background:var(--bg)}#translationStudioPanel .v3-compare-box{padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}#translationStudioPanel .notice{margin-top:12px}
+#settingsPanel{padding:15px}#settingsPanel h2{margin-bottom:10px}#settingsPanel .v6-backup-panel{margin-top:17px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}#notesPanel,#tipsPanel{padding:14px}#tipsPanel{background:var(--bg);box-shadow:none}
+#homeDashboard .v9-home-insights{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:800px){.v7-cloud-top{grid-template-columns:minmax(0,1fr) auto!important}.v7-cloud-top-actions{display:flex!important;justify-content:flex-end!important}.v7-cloud-top-actions #v7GoogleSignIn{grid-column:auto!important;min-width:0!important}.v7-cloud-top-status{grid-column:1/-1!important}.v105-add-details .library-create{grid-template-columns:1fr}.v105-add-details .library-create button{grid-column:auto}.v6-reader-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}.v105-tool-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.library-heading{flex-direction:row!important}.library-actions{align-self:center!important}}
+@media(max-width:360px){.v7-cloud-top{grid-template-columns:1fr!important}.v7-cloud-top-actions{justify-content:flex-start!important}.v6-reader-nav button{font-size:10px!important}.v105-tool-shortcuts{grid-template-columns:1fr}}
 
 </style>
 </head>
 <body>
-<div class="app" id="app" data-version="9.0"><div class="v3-topline"><div class="v3-brandmark">文</div><div class="v3-brandtext"><strong>NovelFlow</strong><small>Your personal reading space</small></div><button class="v3-top-action" id="quickTheme" aria-label="Change theme">◐</button></div>
+<div class="app" id="app" data-version="10.5"><div class="v3-topline"><div class="v3-brandmark">文</div><div class="v3-brandtext"><strong>NovelFlow</strong><small>Your personal reading space</small></div><button class="v3-top-action" id="quickTheme" aria-label="Change theme">◐</button></div>
   <section class="v7-cloud-panel v7-cloud-top" id="v7TopAccountPanel" aria-label="NovelFlow account and cloud sync">
     <div class="v7-cloud-top-copy">
       <div class="eyebrow">ACCOUNT &amp; CLOUD SYNC</div>
@@ -279,7 +296,7 @@ ortant}body[data-v3-page="v10"] .sidebar{display:none!important}body[data-v3-pag
     <div id="v7CloudStatus" class="v4-flow-status v7-cloud-top-status" aria-live="polite">Connecting securely to NovelFlow cloud…</div>
   </section>
   <header class="topbar">
-    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V10.0</span></div>
+    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V10.5</span></div>
     <div class="top-actions">
       <button class="iconbtn" id="themeQuick" title="Cycle theme">◐</button>
       <button class="iconbtn" id="historyQuick" title="Reading history">◷</button><button class="iconbtn" id="updatesQuick" title="What's new">✦ Updates</button>
@@ -366,13 +383,18 @@ ortant}body[data-v3-page="v10"] .sidebar{display:none!important}body[data-v3-pag
         <div class="eyebrow">YOUR READING SPACE</div>
         <h2 style="font-size:22px;margin:6px 0">Welcome back</h2>
         <p class="hint">Pick up where you left off, or open your library to choose another story. V4 can file and translate each new chapter automatically.</p>
-        <button class="secondary wide" id="startNewNovelBtn" style="margin:8px 0 3px">＋ Add a novel / start reading</button>
+        <button class="secondary wide" id="startNewNovelBtn" style="margin:8px 0 3px">＋ Add a novel</button>
         <div class="v3-home-stats">
           <div><strong id="homeNovelCount">0</strong><small>Novels</small></div>
           <div><strong id="homeChapterCount">0</strong><small>Chapters read</small></div>
           <div><strong id="homeSavedCount">0</strong><small>Saved chapters</small></div>
         </div>
         <button class="primary wide" id="continueReadingBtn">Continue reading →</button>
+        <section class="v105-latest-card" id="v105LatestNovel" aria-live="polite">
+          <div class="v105-section-kicker">YOUR CURRENT STORY</div>
+          <div class="v105-latest-content" id="v105LatestContent"><div class="v105-book-cover">文</div><div><strong>No novel opened yet</strong><p class="hint">Your most recently read novel will appear here.</p></div></div>
+          <button class="linkbtn" id="v105OpenLatest">Open latest novel →</button>
+        </section>
         <section class="v9-home-insights" aria-label="Reading insights">
           <div class="v3-section-head"><div><div class="eyebrow">YOUR READING ACTIVITY</div><h2 style="font-size:17px;margin:4px 0">Reading insights</h2></div><span class="pill">Last 7 days</span></div>
           <div class="v9-insight-grid">
@@ -386,14 +408,17 @@ ortant}body[data-v3-page="v10"] .sidebar{display:none!important}body[data-v3-pag
         </section>
       </section>
       <section class="panel library-panel v3-page-section" data-page="library" id="libraryPanel">
-        <div class="library-heading"><div><div class="eyebrow" style="color:var(--muted)">YOUR COLLECTION</div><h2>📚 Novel Library</h2><p class="hint">Keep your novels, reading progress and chapter links together.</p></div><div class="library-actions"><button class="secondary small" id="backupBtn">⇩ Backup</button><label class="secondary small import-label">⇧ Restore<input id="backupInput" type="file" accept=".json,application/json" hidden></label></div></div>
+        <div class="library-heading"><div><div class="eyebrow" style="color:var(--muted)">YOUR COLLECTION</div><h2>📚 Novel Library</h2><p class="hint">Keep your novels, reading progress and chapter links together.</p></div><div class="library-actions"><button class="primary small" id="v105LibraryAddToggle">＋ Add novel</button></div></div><div class="hidden" aria-hidden="true"><button id="backupBtn" type="button"></button><input id="backupInput" type="file" accept=".json,application/json"></div>
+        <details class="v105-add-details" id="v105LibraryAddDetails">
+          <summary>＋ Add a novel to your library</summary>
         <div class="library-create">
           <input id="novelName" placeholder="Novel title">
           <input id="novelAuthor" placeholder="Author (optional)">
           <input id="novelCover" placeholder="Cover image URL (optional)">
           <select id="novelGenre"><option value="">Choose genre (optional)</option><option>Romance</option><option>Fantasy</option><option>Historical</option><option>Action</option><option>Adventure</option><option>Mystery</option><option>Thriller</option><option>Comedy</option><option>Drama</option><option>BL</option><option>GL</option><option>Danmei</option><option>Wuxia</option><option>Xianxia</option><option>Modern</option><option>Other</option></select>
-          <button class="primary small" id="addNovelBtn">＋ Add novel</button>
+          <button class="primary small" id="addNovelBtn">Save novel</button>
         </div>
+        </details>
         <div class="v5-library-tools">
           <input id="librarySearch" placeholder="Search title, author, genre or tag…">
           <select id="libraryGenreFilter"><option value="">All genres</option></select>
@@ -422,12 +447,14 @@ ortant}body[data-v3-page="v10"] .sidebar{display:none!important}body[data-v3-pag
           </div>
           <div class="reading-progress"><span id="readingProgressBar"></span></div><div class="v3-reader-foot"><span id="positionLabel">Chapter position · 0%</span><button class="linkbtn" id="openTocBtn">Chapter history</button></div>
           <div class="bottom-nav v6-reader-nav"><button class="secondary" id="prevBtn">← Previous</button><button class="secondary" id="scrollTopBtn" title="Scroll to the beginning of this chapter">↑ Top</button><button class="primary" id="nextBtn">Next chapter ↗</button></div>
-          <section class="v8-queue panel" aria-label="Chapter queue">
-            <div class="v8-queue-head"><div><div class="eyebrow">UP NEXT</div><h3>Chapter queue <span class="pill" id="v8QueueCount">0 queued</span></h3><p class="hint">Add chapter URLs in reading order. Next Chapter and Continuous Reading will use this queue first.</p></div><button class="secondary small" id="v8ClearQueue">Clear queue</button></div>
+          <section class="v8-queue panel v105-queue" aria-label="Chapter queue">
+            <details id="v105QueueDetails"><summary><span>Chapter queue</span><span class="pill" id="v8QueueCount">0 queued</span><small>Optional · Continuous Reading can use queued chapters first</small></summary>
+            <div class="v8-queue-head"><div><div class="eyebrow">UP NEXT</div><h3>Manage upcoming chapters</h3><p class="hint">Queue chapters in reading order. You can leave this closed if you prefer automatic next-link detection.</p></div><button class="secondary small" id="v8ClearQueue">Clear queue</button></div>
             <div class="v8-queue-form"><input id="v8QueueUrl" type="url" placeholder="Paste next chapter URL"><input id="v8QueueTitle" placeholder="Chapter title (optional)"><button class="primary small" id="v8AddQueue">＋ Add</button></div>
             <details style="margin:7px 0 10px"><summary class="linkbtn" style="cursor:pointer">＋ Add multiple chapter URLs</summary><textarea id="v9BulkQueue" class="v9-queue-bulk" placeholder="Paste one chapter URL per line. NovelFlow will add them in this order."></textarea><button type="button" class="secondary small" id="v9BulkQueueAdd">Import URLs to queue</button></details>
             <div class="v9-queue-tools"><span class="hint">Queue is saved with your library and included in backups and cloud sync.</span></div>
             <div id="v8QueueList" class="v8-queue-list"><div class="hint">Your queue is empty.</div></div>
+            </details>
           </section>
         </div>
         <div id="glossaryTab" class="hidden">
@@ -464,7 +491,13 @@ ortant}body[data-v3-page="v10"] .sidebar{display:none!important}body[data-v3-pag
         <div class="hint">For the most natural results, translate one chapter at a time. If a chapter is very long, NovelFlow splits it into smaller passages. Translation engines may still mistranslate names, idioms, cultivation terms, historical titles or pronouns. Add recurring terms to your glossary and review important passages against the Chinese original.</div>
       </section>
       <section class="panel v3-page-section" data-page="v10" id="v10Panel">
-        <div class="eyebrow">V10 WORKSPACE</div><h2>Smart Reading & Library Intelligence</h2><p class="hint">Your new reading controls, translation tools and novel shelves. All new records are stored in the existing NovelFlow data state and included in backup/cloud sync.</p>
+        <div class="eyebrow">QUICK ACCESS</div><h2>Reading tools</h2><p class="hint">Shortcuts to the controls you use most. Your reading goals and saved corrections remain available below.</p>
+        <div class="v105-tool-shortcuts">
+          <button type="button" data-v105-go="reader"><span>📖</span><b>Open reader</b><small>Continue your current chapter</small></button>
+          <button type="button" data-v105-go="studio"><span>🌐</span><b>Translation tools</b><small>Compare providers and corrections</small></button>
+          <button type="button" data-v105-go="library"><span>📚</span><b>Novel details</b><small>Organise shelves and metadata</small></button>
+          <button type="button" data-v105-go="more"><span>⚙</span><b>Data & settings</b><small>Reading preferences and backup</small></button>
+        </div>
         <div class="v10-grid">
           <article class="v10-card"><div class="v10-card-head"><span>📖</span><div><b>Smart Reading Assistant</b><small>Session tracking and reading goals</small></div></div>
             <div class="v10-stats"><div><strong id="v10SessionTime">0m</strong><small>Today’s reading time</small></div><div><strong id="v10ChaptersToday">0</strong><small>Chapters opened today</small></div><div><strong id="v10WordsToday">0</strong><small>Estimated words today</small></div></div>
@@ -488,8 +521,14 @@ ortant}body[data-v3-page="v10"] .sidebar{display:none!important}body[data-v3-pag
       </section>
 
       <section class="panel v3-page-section v8-updates-panel" data-page="updates" id="updatesPanel">
-        <div class="eyebrow">VERSION NOTES</div><h2>What's new in NovelFlow V10</h2>
+        <div class="eyebrow">VERSION NOTES</div><h2>What's new in NovelFlow V10.5</h2>
         <p class="hint">A dedicated change log for every release. This page records what was added, improved, changed or removed.</p>
+        <div class="v8-release-card"><div class="v8-release-top"><strong>V10.5 · Mobile layout refinement</strong><span class="pill">Current</span></div><div class="v8-change-grid">
+          <article><span class="v8-change-tag improved">IMPROVED</span><h3>Home & account</h3><p>Account and cloud controls appear only on Home in a compact panel. Home focuses on Welcome back, Continue Reading and the latest novel.</p></article>
+          <article><span class="v8-change-tag improved">IMPROVED</span><h3>Library</h3><p>Search and filters remain available. Add Novel is tucked into a collapsible form. Backup and restore remain in More.</p></article>
+          <article><span class="v8-change-tag improved">IMPROVED</span><h3>Reader</h3><p>Previous, Top and Next stay on one row. Chapter queue is optional and collapsed by default. Continuous reading remains available.</p></article>
+          <article><span class="v8-change-tag improved">IMPROVED</span><h3>Studio, More & Tools</h3><p>Cleaner spacing, calmer colour palette and useful Tools shortcuts. Account controls are removed from all non-Home sections.</p></article>
+        </div><div class="v8-release-foot"><b>REMOVED:</b> Duplicate backup/restore controls from Library. <b>PRESERVED:</b> Existing data, Firebase sign-in, cloud sync, translation providers, reading queue and all V10 features.</div></div>
         <div class="v8-release-card"><div class="v8-release-top"><strong>V10.0 · Smart Reading, Translation Studio & Library Intelligence</strong><span class="pill">Current</span></div><div class="v8-change-grid">
           <article><span class="v8-change-tag added">ADDED</span><h3>Smart Reading Assistant</h3><p>Daily and weekly chapter goals, today’s chapter and estimated word counts, and active reading-session time tracking. Existing chapter position recovery remains in place.</p></article>
           <article><span class="v8-change-tag added">ADDED</span><h3>Advanced Translation Studio</h3><p>Side-by-side original/translated reading, editable chapter translations, reusable phrase corrections and a two-provider first-passage comparison tool.</p></article>
@@ -529,7 +568,7 @@ ortant}body[data-v3-page="v10"] .sidebar{display:none!important}body[data-v3-pag
   <button class="v3-nav-item v3-nav-reader" data-page="reader"><span>文</span><small>Read</small></button>
   <button class="v3-nav-item" data-page="studio"><span>✧</span><small>Studio</small></button>
   <button class="v3-nav-item" data-page="more"><span>⋯</span><small>More</small></button>
-  <button class="v3-nav-item" data-page="v10"><span>✧</span><small>V10 Tools</small></button>
+  <button class="v3-nav-item" data-page="v10"><span>✧</span><small>Tools</small></button>
   <button class="v3-nav-item" data-page="updates"><span>✦</span><small>Updates</small></button>
 </nav>
 <div class="v3-toast" id="v3Toast" role="status" aria-live="polite"></div>
@@ -615,6 +654,7 @@ function v9RenderInsights(){
 }
 function updateHomeStats(){if($('homeNovelCount'))$('homeNovelCount').textContent=state.novels.length;if($('homeChapterCount'))$('homeChapterCount').textContent=state.history.length;if($('homeSavedCount'))$('homeSavedCount').textContent=state.saved.length;v9RenderInsights()}
 function setV3Page(page){document.body.dataset.v3Page=page;updateHomeStats();document.querySelectorAll('.v3-nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='home'){renderLibrary()}if(page==='more')renderNotes();if(page==='reader')restoreReaderPosition();if(page==='updates')window.scrollTo({top:0,behavior:'smooth'});window.scrollTo({top:0,behavior:'smooth'})}
+if(!document.body.dataset.v3Page)setV3Page('home');
 async function compareTranslations(){const text=$('compareText').value.trim();if(text.length<3){v3Toast('Paste a short passage first');return}const a=$('compareProviderA').value,b=$('compareProviderB').value;if(a===b){v3Toast('Choose two different providers');return}const btn=$('compareBtn');btn.disabled=true;$('compareResults').innerHTML='<div class="hint">Translating with both providers…</div>';const target=$('targetLang').value;const jobs=[a,b].map(async p=>{try{return {provider:p,text:await translateWith(p,text,target)}}catch(e){return {provider:p,error:e.message}}});const results=await Promise.all(jobs);$('compareResults').innerHTML=results.map(r=>`<div class="v3-result-card"><strong>${escapeHTML(r.provider.toUpperCase())}</strong>${escapeHTML(r.text||('Unavailable: '+r.error))}</div>`).join('');btn.disabled=false}
 
 async function ensureJSZip(){if(window.JSZip)return window.JSZip;await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=resolve;s.onerror=()=>reject(new Error('Could not load EPUB ZIP library. Connect to the internet and try again.'));document.head.appendChild(s)});return window.JSZip}
@@ -1155,7 +1195,7 @@ $('paragraphSpacing').oninput=()=>{state.settings.paragraphSpacing=+$('paragraph
 $('readerWidth').oninput=()=>{state.settings.readerWidth=+$('readerWidth').value;applySettings()};
 $('textAlign').onchange=()=>{state.settings.textAlign=$('textAlign').value;applySettings();if(currentText)renderReader()};
 document.querySelectorAll('[data-font]').forEach(b=>b.onclick=()=>{$('fontSize').value=b.dataset.font;state.settings.fontSize=+b.dataset.font;applySettings();if(currentText)renderReader();persist()});
-$('startNewNovelBtn').onclick=()=>{setV3Page('studio');$('novelAutoTitle').focus()};
+$('startNewNovelBtn').onclick=()=>{setV3Page('library');const d=$('v105LibraryAddDetails');if(d)d.open=true;setTimeout(()=>$('novelName')?.focus(),150)};
 
 $('addNovelBtn').onclick=addNovel;$('novelSelect').onchange=e=>{selectNovel(e.target.value);v4SyncNovelPicker()};$('backupBtn').onclick=backupAll;$('backupInput').onchange=e=>{if(e.target.files[0])restoreAll(e.target.files[0]);e.target.value=''};load();if($('v7ContinuousRead'))$('v7ContinuousRead').checked=state.settings.continuousRead===true;if($('v8ContinuousToggle'))$('v8ContinuousToggle').checked=state.settings.continuousRead===true;v8RenderQueue();applySettings();renderLists();renderLibrary();renderNotes();v9RenderInsights();setV3Page('home');idbHydrate().finally(()=>v7InitFirebaseUI());setStatus('NovelFlow V10 ready. Smart reading, translation tools and library shelves are available.');if(state.current){currentText=state.current.source||'';currentTranslation=state.current.translation||'';currentUrl=state.current.url||'';currentTitle=state.current.title||'';renderReader();$('url').value=currentUrl;$('sourceInput').value=currentText;$('chapterTitle').value=currentTitle}
 
@@ -1307,6 +1347,39 @@ async function v7CloudSync(silent=false){
 
 })();
 </script>
-<script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+// V10.5 interaction refinements. Existing V10 data model and event handlers remain intact.
+(function(){
+  const $v=id=>document.getElementById(id);
+  function latestNovel(){
+    const history=(state.history||[]).slice().sort((a,b)=>Number(b.at||0)-Number(a.at||0));
+    const latestRecord=history.find(x=>x.novelId)||history[0];
+    let novel=latestRecord?.novelId?(state.novels||[]).find(n=>n.id===latestRecord.novelId):null;
+    if(!novel && state.currentNovelId) novel=(state.novels||[]).find(n=>n.id===state.currentNovelId);
+    if(!novel && (state.novels||[]).length) novel=(state.novels||[]).slice().sort((a,b)=>Number(b.updatedAt||b.createdAt||0)-Number(a.updatedAt||a.createdAt||0))[0];
+    return {novel,record:latestRecord};
+  }
+  window.v105RenderLatestNovel=function(){
+    const box=$v('v105LatestContent'); if(!box)return;
+    const {novel,record}=latestNovel();
+    if(!novel){box.innerHTML='<div class="v105-book-cover">文</div><div><strong>No novel opened yet</strong><p class="hint">Your most recently read novel will appear here.</p></div>';return}
+    const title=novel.title||'Untitled novel';
+    const cover=novel.cover||novel.coverUrl||'';
+    box.innerHTML=(cover?'<img class="v105-book-cover" src="'+escapeHTML(cover)+'" alt="" onerror="this.style.display=\'none\'">':'<div class="v105-book-cover">文</div>')+'<div><strong>'+escapeHTML(title)+'</strong><p class="hint">'+escapeHTML(record?.title||'Recently opened')+'</p></div>';
+    const open=$v('v105OpenLatest'); if(open)open.disabled=false;
+  };
+  const latestBtn=$v('v105OpenLatest'); if(latestBtn)latestBtn.addEventListener('click',()=>{const {novel,record}=latestNovel();if(record){if(typeof openHistoryChapter==='function')openHistoryChapter(record);setV3Page('reader')}else if(novel){state.currentNovelId=novel.id;persist();setV3Page('library')}else setV3Page('library')});
+  
+  const addToggle=$v('v105LibraryAddToggle');if(addToggle)addToggle.addEventListener('click',()=>{const d=$v('v105LibraryAddDetails');if(d){d.open=!d.open;if(d.open)setTimeout(()=>$v('novelName')?.focus(),100)}});
+  document.querySelectorAll('[data-v105-go]').forEach(b=>b.addEventListener('click',()=>setV3Page(b.dataset.v105Go)));
+  const oldUpdate=window.updateHomeStats;
+  if(typeof oldUpdate==='function'){
+    window.updateHomeStats=function(){oldUpdate();window.v105RenderLatestNovel()};
+  }
+  document.addEventListener('DOMContentLoaded',()=>window.v105RenderLatestNovel());
+  setTimeout(()=>window.v105RenderLatestNovel(),250);
+})();
+
+</script>
 </body>
 </html>
