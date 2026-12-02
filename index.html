@@ -220,6 +220,11 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{ma
 .v7-cloud-top-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
 .v7-cloud-top-actions button{padding:10px 13px;border-radius:11px;font-size:11px;white-space:nowrap}
 .v7-cloud-top-status{grid-column:1/-1;margin:0;padding-top:7px;border-top:1px solid var(--line);font-size:10px}
+.v12-cloud-info{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:9px}
+.v12-cloud-info>div{min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.v12-cloud-info span{display:block;font-size:9px;color:var(--muted);margin-bottom:3px}
+.v12-cloud-info strong{display:block;font-size:11px;overflow-wrap:anywhere}
+@media(max-width:520px){.v12-cloud-info{grid-template-columns:1fr 1fr}.v12-cloud-info>div:first-child{grid-column:1/-1}}
 @media(max-width:650px){.v7-cloud-top{grid-template-columns:1fr;padding:12px}.v7-cloud-top-actions{display:grid;grid-template-columns:1fr 1fr}.v7-cloud-top-actions #v7GoogleSignIn{grid-column:1/-1}.v7-cloud-top-actions button{min-height:42px}.v7-cloud-top-status{grid-column:1}}
 
 
@@ -339,9 +344,14 @@ body:not([data-v3-page="home"]) #v7TopAccountPanel{display:none!important}
       <button class="secondary" id="v7SignOut" disabled>Sign out</button>
     </div>
     <div id="v7CloudStatus" class="v4-flow-status v7-cloud-top-status" aria-live="polite">Connecting securely to NovelFlow cloud…</div>
+    <div class="v12-cloud-info" id="v12CloudInfo" aria-live="polite">
+      <div><span>Cloud version</span><strong id="v12CloudVersion">Checking…</strong></div>
+      <div><span>Last stored</span><strong id="v12CloudStored">—</strong></div>
+      <div><span>Cloud chunks</span><strong id="v12CloudChunks">—</strong></div>
+    </div>
   </section>
   <header class="topbar">
-    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V10.5</span></div>
+    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V12.1</span></div>
     <div class="top-actions">
       <button class="iconbtn" id="themeQuick" title="Cycle theme">◐</button>
       <button class="iconbtn" id="historyQuick" title="Reading history">◷</button><button class="iconbtn" id="updatesQuick" title="What's new">✦ Updates</button>
@@ -595,7 +605,7 @@ body:not([data-v3-page="home"]) #v7TopAccountPanel{display:none!important}
           <article><span class="v8-change-tag improved">IMPROVED</span><h3>Mobile navigation</h3><p>Updates has its own navigation destination. The bottom bar is resized to accommodate six destinations.</p></article>
         </div><div class="v8-release-foot"><b>REMOVED:</b> No existing user-facing features were intentionally removed. <b>PRESERVED:</b> V7.2 Firebase sign-in, private Firestore paths, local storage key, IndexedDB mirror, translation providers, library, glossary, notes, bookmarks and JSON backup.</div></div>
         <div class="v8-release-card"><div class="v8-release-top"><strong>V7.2 · Account & Authentication</strong><span class="pill">Previous</span></div><ul><li>Google sign-in with Firebase popup authentication.</li><li>Account and cloud sync controls introduced.</li><li>Local reading remains available when signed out.</li></ul></div>
-      </section>
+      <div class="panel" style="margin-top:12px"><div class="eyebrow">V12.1 · CLOUD VISIBILITY &amp; SYNC FIX</div><h3>Cloud version and storage details</h3><p>View the cloud backup version, last stored date and chunk count from the account panel. Fixed the missing Firestore getDoc import that caused automatic cloud sync to fail.</p></div></section>
     </main>
   </div>
   
@@ -1335,7 +1345,7 @@ async function v7ConnectFirebase(config){
   v7AuthReady=true;
   authMod.onAuthStateChanged(v7Auth,async user=>{
    v7CloudUser=user||null;v7RenderAccount();
-   if(user){v7CloudStatus('Signed in. Checking your private cloud library…');try{await v7CloudSync(true)}catch(e){v7CloudStatus('Signed in, but sync needs attention: '+e.message,true)}}
+   if(user){v7CloudStatus('Signed in. Checking your private cloud library…');try{await v7CloudSync(true);await v12RefreshCloudInfo()}catch(e){v7CloudStatus('Signed in, but sync needs attention: '+e.message,true);await v12RefreshCloudInfo()}}
    else v7CloudStatus('Signed out. Your local library remains available.');
   });
  }
@@ -1367,9 +1377,23 @@ $('v7SyncNow').onclick=()=>v7CloudSync(false).catch(e=>v7CloudStatus('Sync faile
  v7RenderAccount();
 }
 function v7ChunkString(str,size=150000){const out=[];for(let i=0;i<str.length;i+=size)out.push(str.slice(i,i+size));return out.length?out:['{}']}
+async function v12RefreshCloudInfo(){
+ const version=$('v12CloudVersion'),stored=$('v12CloudStored'),chunks=$('v12CloudChunks');
+ if(!version||!stored||!chunks)return;
+ if(!v7CloudUser||!v7Db||!v7Firebase){version.textContent='Not connected';stored.textContent='—';chunks.textContent='—';return}
+ try{
+  const {doc,getDoc}=v7Firebase.dbMod;
+  const snap=await getDoc(doc(v7Db,'users',v7CloudUser.uid,'novelflow_meta','main'));
+  if(!snap.exists()){version.textContent='No cloud copy';stored.textContent='Not stored yet';chunks.textContent='—';return}
+  const d=snap.data()||{},stamp=Number(d.updatedAt||d.savedAt||0);
+  version.textContent='V'+(d.version||'Unknown')+(d.hasData===false?' · Empty':'');
+  stored.textContent=stamp?new Date(stamp).toLocaleString():'Timestamp unavailable';
+  chunks.textContent=Number.isFinite(Number(d.total))?String(d.total):'—';
+ }catch(e){version.textContent='Unavailable';stored.textContent='Could not retrieve';chunks.textContent='—'}
+}
 async function v7CloudUpload(silent=false){
  if(!v7CloudUser||!v7Db||!v7Firebase)return;
- const {collection,doc,getDocs,setDoc,deleteDoc}=v7Firebase.dbMod;
+ const {collection,doc,getDoc,getDocs,setDoc,deleteDoc}=v7Firebase.dbMod;
  const uid=v7CloudUser.uid,chunkCol=collection(v7Db,'users',uid,'novelflow_chunks'),metaRef=doc(v7Db,'users',uid,'novelflow_meta','main');
  const payload={...state,backupVersion:12,product:'NovelFlow',cloudUpdatedAt:Date.now()};
  const raw=JSON.stringify(payload),chunks=v7ChunkString(raw);
@@ -1387,7 +1411,7 @@ async function v7CloudUpload(silent=false){
  for(const old of currentDocs)if(!keep.has(old.id))await deleteDoc(old.ref);
  for(let i=0;i<chunks.length;i++)await setDoc(doc(chunkCol,'part_'+String(i).padStart(4,'0')),{index:i,total:chunks.length,data:chunks[i],updatedAt:Date.now()});
  await setDoc(metaRef,{version:12,total:chunks.length,updatedAt:Date.now(),savedAt:Number(state._savedAt||Date.now()),product:'NovelFlow',hasData:v12HasUserData(state)});
- v7CloudStatus('✓ Cloud backup updated · '+new Date().toLocaleTimeString());
+ v7CloudStatus('✓ Cloud backup updated · '+new Date().toLocaleTimeString());await v12RefreshCloudInfo();
 }
 async function v7CloudDownload(){
  if(!v7CloudUser||!v7Db||!v7Firebase)throw new Error('Sign in first.');
@@ -1419,7 +1443,7 @@ async function v12RestoreCloudRecovery(){
  if(!incoming||!Array.isArray(incoming.novels)||!Array.isArray(incoming.history))throw new Error('Cloud recovery data is invalid.');
  if(!confirm('Restore the previous cloud snapshot from '+new Date(m.stamp).toLocaleString()+'? Current local data will be replaced.'))return;
  v7SuppressCloud=true;try{state={...state,...incoming,settings:{...state.settings,...(incoming.settings||{})}};localStorage.setItem(KEY,JSON.stringify(state));await idbSave();renderLibrary();renderLists();renderNotes();applySettings();if(state.current){currentText=state.current.source||'';currentTranslation=state.current.translation||'';currentUrl=state.current.url||'';currentTitle=state.current.title||'';renderReader()}}finally{v7SuppressCloud=false}
- v7CloudStatus('✓ Previous cloud snapshot restored locally. Press Sync to make it current.');v3Toast('Previous cloud snapshot restored');
+ v7CloudStatus('✓ Previous cloud snapshot restored locally. Press Sync to make it current.');await v12RefreshCloudInfo();v3Toast('Previous cloud snapshot restored');
 }
 async function v7CloudSync(silent=false){
  if(!v7CloudUser||!v7Db||!v7Firebase)throw new Error('Connect Firebase and sign in first.');
