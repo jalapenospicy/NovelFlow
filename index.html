@@ -340,10 +340,67 @@ body:not([data-v3-page="home"]) #v7TopAccountPanel{display:none!important}
 .v13-highlight{background:color-mix(in srgb,var(--accent) 18%,transparent);border-radius:3px;padding:1px 2px}
 @media(max-width:650px){.v13-cloud-info{grid-template-columns:repeat(2,minmax(0,1fr))}.v13-cloud-info>div:first-child{grid-column:auto}}
 
+
+/* V15.1 — unified reading workspace refresh */
+:root{--radius:20px;--shadow:0 8px 28px rgba(25,39,70,.055)}
+body{letter-spacing:-.008em;background:color-mix(in srgb,var(--bg) 94%,var(--accent) 6%)}
+.app{max-width:1320px;padding:20px 22px 104px}
+.v3-topline{display:flex;align-items:center;gap:12px;padding:5px 2px 17px}
+.v3-brandmark{width:42px;height:42px;border-radius:14px;box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 24%,transparent)}
+.v3-brandtext strong{font-size:19px;letter-spacing:-.7px}.v3-brandtext small{font-size:11px}
+.v7-cloud-top{border-radius:18px;padding:15px 18px;box-shadow:none;background:var(--panel);border:1px solid var(--line);margin-bottom:17px}
+.v7-cloud-top-actions{gap:7px}.v7-cloud-top-actions button{min-height:40px;border-radius:12px;font-size:12px}
+.v12-cloud-info>div{border-radius:12px;background:var(--bg);border:1px solid var(--line);padding:10px 12px}
+.topbar{padding:5px 2px 14px}.brand{font-size:19px}.brand .logo{width:36px;height:36px}
+.top-actions{align-items:center}.top-actions .iconbtn{min-width:42px;min-height:42px;border-radius:13px}
+.hero{padding:30px 32px;border-radius:24px;margin-bottom:20px;box-shadow:0 15px 38px rgba(32,47,73,.10)}
+.hero h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.5px;line-height:1.08}.hero p{font-size:14px;max-width:680px}
+.layout{grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:20px}
+.panel{border-radius:18px;padding:19px;margin-bottom:17px;box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--line) 82%,transparent)}
+.panel h2{font-size:16px;letter-spacing:-.35px;margin-bottom:15px}.panel h3{font-size:14px}
+.field{gap:7px;margin:13px 0}.field label{font-size:10px;letter-spacing:.65px}
+.field input,.field select,.field textarea,.library-create input,.library-toolbar select{border-radius:12px;padding:12px 13px;min-height:44px}
+.field textarea{min-height:132px}
+.primary,.secondary,.iconbtn{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease}
+.primary{border-radius:12px;min-height:43px}.secondary,.iconbtn{border-radius:12px;min-height:40px}
+.primary:active,.secondary:active,.iconbtn:active,.novel-card button:active{transform:scale(.98)}
+.tabs{gap:7px;padding:4px;background:var(--bg);border-radius:13px}.tab{padding:10px 14px}.tab.active{box-shadow:inset 0 0 0 1px var(--line);background:var(--panel)}
+.novel-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.novel-card{padding:13px;border-radius:16px;background:var(--panel);transition:transform .16s,border-color .16s,box-shadow .16s}
+.novel-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));box-shadow:var(--shadow)}
+.novel-cover{width:60px;height:84px;border-radius:10px;box-shadow:0 4px 12px #00000012}
+.novel-info strong{font-size:13px;line-height:1.35}.novel-info small{font-size:11px;line-height:1.4}
+.novel-card button{font-size:11px;padding:7px 9px;border-radius:9px}
+.reader-panel{padding:22px}.reader{border-radius:18px;padding:clamp(22px,4vw,42px);min-height:420px;box-shadow:inset 0 1px 0 #ffffff10}
+.reader-head{align-items:center}.reader-title{font-size:23px}.reader-meta{font-size:12px;line-height:1.5}
+.reader-controls button{padding:10px 12px;border-radius:11px;font-size:12px;min-height:40px}
+.chapter-text{max-width:var(--reader-width,780px);line-height:var(--reader-line,2);letter-spacing:.008em}
+.chapter-text p{margin-bottom:var(--reader-paragraph-gap,1.5em)}
+.status,.notice{border-radius:13px;padding:12px 14px}.progress{height:6px;border-radius:99px}
+.v3-bottom-nav{box-shadow:0 -8px 28px rgba(25,39,70,.08)}
+.v3-toast{border-radius:13px;box-shadow:0 10px 30px #0002}
+/* Quick find */
+.nf-search-overlay{position:fixed;inset:0;z-index:12000;background:rgba(13,20,34,.48);backdrop-filter:blur(7px);display:grid;place-items:start center;padding: min(12vh,90px) 16px 24px}
+.nf-search-overlay.hidden{display:none!important}.nf-search-box{width:min(620px,100%);max-height:76vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 24px 80px #0003}
+.nf-search-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.nf-search-head h2{font-size:18px;margin:4px 0 0}
+#nfSearchInput{width:100%;min-height:48px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);padding:12px 14px;outline:none;font-size:16px}
+#nfSearchInput:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.nf-search-hint{font-size:11px;color:var(--muted);margin:9px 2px 12px}.nf-search-results{display:grid;gap:7px}
+.nf-search-result{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--ink)}
+.nf-search-result strong{font-size:12px}.nf-search-result small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.nf-search-empty{padding:18px;text-align:center;color:var(--muted);font-size:12px}
+body.reader-focus .v3-topline,body.reader-focus .v7-cloud-top,body.reader-focus .hero,body.reader-focus .sidebar,body.reader-focus .topbar,body.reader-focus .v3-bottom-nav{display:none!important}
+body.reader-focus .app{max-width:1000px;padding-top:12px}body.reader-focus .layout{display:block}body.reader-focus .reader-panel{border:0;box-shadow:none;background:transparent;padding:8px}
+body.reader-focus .reader{min-height:78vh;border:0;background:var(--reader);padding:clamp(24px,6vw,64px)}body.reader-focus .reader-head{position:sticky;top:0;z-index:9;background:var(--panel);padding:12px;border:1px solid var(--line);border-radius:14px}
+body.reader-focus .reader-controls{display:flex}
+@media(max-width:900px){.app{padding:12px 14px 100px}.layout{grid-template-columns:1fr}.sidebar{display:block}.sidebar .panel{margin-bottom:12px}.hero{padding:23px}.novel-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+@media(max-width:800px){.app{padding:9px 11px calc(100px + env(safe-area-inset-bottom))}.v7-cloud-top{padding:12px}.hero{padding:19px;margin-bottom:12px;border-radius:18px}.hero h1{font-size:27px}.panel{padding:14px;border-radius:16px;margin-bottom:12px}.reader-panel{padding:12px}.reader{min-height:62vh;padding:19px 15px;border-radius:15px}.reader-title{font-size:19px}.novel-grid{grid-template-columns:1fr 1fr;gap:8px}.novel-card{padding:9px}.novel-cover{width:46px;height:66px}.v3-bottom-nav{grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding-left:4px;padding-right:4px}.v3-nav-item{min-width:0}.v3-nav-item small{font-size:8px}.v3-nav-item span{font-size:18px}.v3-nav-reader span{width:27px;height:25px}}
+@media(max-width:520px){.app{padding-left:9px;padding-right:9px}.hero h1{font-size:24px}.hero p{font-size:12px}.novel-grid{grid-template-columns:1fr}.novel-card{padding:11px}.novel-cover{width:52px;height:74px}.v7-cloud-top-actions{grid-template-columns:1fr 1fr}.v7-cloud-top-actions button{font-size:11px;padding:9px 7px}.v12-cloud-info{grid-template-columns:1fr 1fr}.v13-local-cloud-compare{font-size:10px;gap:8px;flex-wrap:wrap}.reader-controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
-<div class="app" id="app" data-version="15"><div class="v3-topline"><div class="v3-brandmark">文</div><div class="v3-brandtext"><strong>NovelFlow</strong><small>Your personal reading space</small></div><button class="v3-top-action" id="quickTheme" aria-label="Change theme">◐</button></div>
+<div class="app" id="app" data-version="15.1"><div class="v3-topline"><div class="v3-brandmark">文</div><div class="v3-brandtext"><strong>NovelFlow</strong><small>Your personal reading space</small></div><button class="v3-top-action" id="quickTheme" aria-label="Change theme">◐</button></div>
   <section class="v7-cloud-panel v7-cloud-top" id="v7TopAccountPanel" aria-label="NovelFlow account and cloud sync">
     <div class="v7-cloud-top-copy">
       <div class="eyebrow">ACCOUNT &amp; CLOUD SYNC</div>
@@ -366,8 +423,10 @@ body:not([data-v3-page="home"]) #v7TopAccountPanel{display:none!important}
     <div class="v13-local-cloud-compare" id="v13LocalCloudCompare"><span>Current device · <b id="v13LocalReadCount">—</b> chapters read</span><span id="v13CompareStatus">Waiting for cloud data</span></div>
   </section>
   <header class="topbar">
-    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V14</span></div>
+    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V15.1</span></div>
     <div class="top-actions">
+      <button class="iconbtn" id="nfSearchOpen" title="Search NovelFlow" aria-label="Search NovelFlow">⌕</button>
+      <button class="iconbtn" id="nfFocusToggle" title="Toggle reading focus" aria-label="Toggle reading focus">⛶</button>
       <button class="iconbtn" id="themeQuick" title="Cycle theme">◐</button>
       <button class="iconbtn" id="historyQuick" title="Reading history">◷</button><button class="iconbtn" id="updatesQuick" title="What's new">✦ Updates</button>
     </div>
@@ -645,7 +704,11 @@ body:not([data-v3-page="home"]) #v7TopAccountPanel{display:none!important}
   <button class="v3-nav-item" data-page="updates"><span>✦</span><small>Updates</small></button>
 </nav>
 <div class="v3-toast" id="v3Toast" role="status" aria-live="polite"></div>
-<div class="footer">NovelFlow V15 · Protected Cloud Sync · Reading Progress · Bookmarks & Notes</div>
+<section class="nf-search-overlay hidden" id="nfSearchOverlay" role="dialog" aria-modal="true" aria-labelledby="nfSearchTitle">
+ <div class="nf-search-box"><div class="nf-search-head"><div><div class="eyebrow">QUICK FIND</div><h2 id="nfSearchTitle">Find in NovelFlow</h2></div><button class="iconbtn" id="nfSearchClose" type="button" aria-label="Close search">✕</button></div>
+ <input id="nfSearchInput" type="search" placeholder="Search novels, chapters, notes…" autocomplete="off"><div class="nf-search-hint">Search your visible library, saved chapters and notes. Press Esc to close.</div><div id="nfSearchResults" class="nf-search-results" aria-live="polite"></div></div>
+</section>
+<div class="footer">NovelFlow V15.1 · Refined Reading Workspace · Protected Cloud Sync</div>
 </div>
 <script>
 (() => {
@@ -1621,5 +1684,27 @@ async function v7CloudSync(silent=false){
 })();
 
 </script>
+
+<script>
+/* NovelFlow V15.1 interaction layer: quick find + reading focus. */
+(()=>{
+ const $=id=>document.getElementById(id);
+ const overlay=$('nfSearchOverlay'),input=$('nfSearchInput'),results=$('nfSearchResults');
+ if(!overlay||!input||!results)return;
+ const open=()=>{overlay.classList.remove('hidden');input.value='';render('');setTimeout(()=>input.focus(),30)};
+ const close=()=>{overlay.classList.add('hidden');$('nfSearchOpen')?.focus()};
+ function render(q){
+  const query=String(q||'').trim().toLowerCase();
+  const selectors=[...document.querySelectorAll('.novel-card,.v3-note,.v13-bookmark-panel,.v8-release-card')];
+  const matches=selectors.filter(el=>!query||el.textContent.toLowerCase().includes(query)).slice(0,30);
+  results.innerHTML=matches.length?matches.map((el,i)=>{const title=(el.querySelector('strong,h3')?.textContent||el.textContent.trim().split('\n')[0]||'NovelFlow item').trim().slice(0,90);const type=el.classList.contains('novel-card')?'Library':el.classList.contains('v3-note')?'Note':el.classList.contains('v13-bookmark-panel')?'Bookmark':'Update';return `<button class="nf-search-result" type="button" data-result-index="${i}"><span><strong>${title.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</strong><small>${type}</small></span><span aria-hidden="true">↗</span></button>`}).join(''):'<div class="nf-search-empty">No matching items found.</div>';
+  matches.forEach((el,i)=>{results.querySelector('[data-result-index="'+i+'"]')?.addEventListener('click',()=>{const page=el.classList.contains('novel-card')?'library':el.classList.contains('v8-release-card')?'updates':'more';document.querySelector('.v3-nav-item[data-page="'+page+'"]')?.click();setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'center'});el.animate?.([{outline:'2px solid var(--accent)'},{outline:'2px solid transparent'}],{duration:1100})},100);close()})});
+ }
+ $('nfSearchOpen')?.addEventListener('click',open);$('nfSearchClose')?.addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});input.addEventListener('input',()=>render(input.value));
+ document.addEventListener('keydown',e=>{const editing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')||document.activeElement?.isContentEditable;if(e.key==='Escape'&&!overlay.classList.contains('hidden'))close();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}if(e.key==='/'&&!editing&&overlay.classList.contains('hidden')){e.preventDefault();open()}});
+ $('nfFocusToggle')?.addEventListener('click',()=>{document.body.classList.toggle('reader-focus');const on=document.body.classList.contains('reader-focus');$('nfFocusToggle').setAttribute('aria-pressed',String(on));$('nfFocusToggle').title=on?'Exit reading focus':'Toggle reading focus'});
+})();
+</script>
+
 </body>
 </html>
