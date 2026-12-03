@@ -341,7 +341,7 @@ body:not([data-v3-page="home"]) #v7TopAccountPanel{display:none!important}
 @media(max-width:650px){.v13-cloud-info{grid-template-columns:repeat(2,minmax(0,1fr))}.v13-cloud-info>div:first-child{grid-column:auto}}
 
 
-/* V15.2 — unified reading workspace refresh */
+/* V15.3 — unified reading workspace refresh */
 :root{--radius:20px;--shadow:0 8px 28px rgba(25,39,70,.055)}
 body{letter-spacing:-.008em;background:color-mix(in srgb,var(--bg) 94%,var(--accent) 6%)}
 .app{max-width:1320px;padding:20px 22px 104px}
@@ -423,7 +423,7 @@ body.reader-focus .reader-controls{display:flex}
     <div class="v13-local-cloud-compare" id="v13LocalCloudCompare"><span>Current device · <b id="v13LocalReadCount">—</b> chapters read</span><span id="v13CompareStatus">Waiting for cloud data</span></div>
   </section>
   <header class="topbar">
-    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V15.2</span></div>
+    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V15.3</span></div>
     <div class="top-actions">
       <button class="iconbtn" id="nfSearchOpen" title="Search NovelFlow" aria-label="Search NovelFlow">⌕</button>
       <button class="iconbtn" id="nfFocusToggle" title="Toggle reading focus" aria-label="Toggle reading focus">⛶</button>
@@ -708,7 +708,7 @@ body.reader-focus .reader-controls{display:flex}
  <div class="nf-search-box"><div class="nf-search-head"><div><div class="eyebrow">QUICK FIND</div><h2 id="nfSearchTitle">Find in NovelFlow</h2></div><button class="iconbtn" id="nfSearchClose" type="button" aria-label="Close search">✕</button></div>
  <input id="nfSearchInput" type="search" placeholder="Search novels, chapters, notes…" autocomplete="off"><div class="nf-search-hint">Search your visible library, saved chapters and notes. Press Esc to close.</div><div id="nfSearchResults" class="nf-search-results" aria-live="polite"></div></div>
 </section>
-<div class="footer">NovelFlow V15.2 · Refined Reading Workspace · Protected Cloud Sync</div>
+<div class="footer">NovelFlow V15.3 · Refined Reading Workspace · Protected Cloud Sync</div>
 </div>
 <script>
 (() => {
@@ -1475,7 +1475,7 @@ async function v7InitFirebaseUI(){
   }
  };
 
-$('v7SyncNow').onclick=()=>{v7CloudStatus('Checking local and cloud records before syncing…');v12RefreshCloudInfo();v7CloudSync(false).then(()=>v12RefreshCloudInfo()).catch(e=>v7CloudStatus('Sync paused safely: '+e.message,true))};$('v15StoreCloud').onclick=async()=>{const b=$('v15StoreCloud');b.disabled=true;try{v7CloudStatus('Checking cloud snapshot and local records…');const cloud=await v15ReadCloudSnapshot();if(cloud&&!v15LocalContainsCloud(state,cloud.data))throw new Error('Cloud contains records missing from this device. Use Restore cloud copy first; the cloud will not be overwritten.');await v7CloudUpload(false);v7CloudStatus('✓ Current device safely stored to cloud.');}catch(e){v7CloudStatus('Store stopped to protect your history: '+e.message,true)}finally{b.disabled=!v7CloudUser}};$('v12RestoreCloud').onclick=async()=>{const b=$('v12RestoreCloud');try{if(!confirm('Restore the cloud backup into this device? Cloud history and current reading position will be applied. Local-only records will be retained. A local safety copy will be created first.'))return;b.disabled=true;const ok=await v7CloudDownload();if(ok){v7CloudStatus('✓ Cloud restored to this device. Reading history and current chapter were refreshed.');v3Toast('Cloud history and reading position restored')}else v7CloudStatus('No cloud backup exists yet. Local data was not changed.',true);await v12RefreshCloudInfo()}catch(e){v7CloudStatus('Cloud restore failed: '+e.message,true)}finally{b.disabled=!v7CloudUser}};
+$('v7SyncNow').onclick=()=>{v7CloudStatus('Checking local and cloud records before syncing…');v12RefreshCloudInfo();v7CloudSync(false).then(()=>v12RefreshCloudInfo()).catch(e=>v7CloudStatus('Sync paused safely: '+e.message,true))};$('v15StoreCloud').onclick=async()=>{const b=$('v15StoreCloud');b.disabled=true;try{v7CloudStatus('Comparing local and cloud history…');const cloud=await v15ReadCloudSnapshot();if(cloud&&!v15LocalContainsCloud(state,cloud.data))throw new Error('Cloud has records missing from this device. Restore cloud copy first; nothing was overwritten.');await v7CloudUpload(false);const check=await v15ReadCloudSnapshot();if(!check||!v15LocalContainsCloud(check.data,state)||!v15LocalContainsCloud(state,check.data))throw new Error('Post-store verification failed: local and cloud records still differ. Keep your local data and use the recovery copy.');v7CloudStatus('✓ Store verified · '+v13UniqueChapterCount(check.data)+' chapters read · '+check.data.history.length+' history entries.');}catch(e){v7CloudStatus('Store not confirmed: '+e.message,true)}finally{b.disabled=!v7CloudUser}};$('v12RestoreCloud').onclick=async()=>{const b=$('v12RestoreCloud');try{if(!confirm('Restore the cloud backup into this device? Cloud history and current reading position will be applied. Local-only records will be retained. A local safety copy will be created first.'))return;b.disabled=true;const ok=await v7CloudDownload();if(ok){v7CloudStatus('✓ Cloud restored to this device. Reading history and current chapter were refreshed.');v3Toast('Cloud history and reading position restored')}else v7CloudStatus('No cloud backup exists yet. Local data was not changed.',true);await v12RefreshCloudInfo()}catch(e){v7CloudStatus('Cloud restore failed: '+e.message,true)}finally{b.disabled=!v7CloudUser}};
  $('v7SignOut').onclick=async()=>{if(!v7Auth)return;try{await v7Firebase.authMod.signOut(v7Auth)}catch(e){v7CloudStatus('Sign-out failed: '+e.message,true)}};
  v7RenderAccount();
 }
@@ -1582,7 +1582,15 @@ async function v7CloudUpload(silent=false){
  const keep=new Set(chunks.map((_,i)=>'part_'+String(i).padStart(4,'0')));
  for(const old of currentDocs)if(!keep.has(old.id))await deleteDoc(old.ref);
  for(let i=0;i<chunks.length;i++)await setDoc(doc(chunkCol,'part_'+String(i).padStart(4,'0')),{index:i,total:chunks.length,data:chunks[i],updatedAt:Date.now()});
- await setDoc(metaRef,{version:13,total:chunks.length,updatedAt:Date.now(),savedAt:Number(state._savedAt||Date.now()),chaptersRead:v13UniqueChapterCount(state),novelsCount:(state.novels||[]).length,product:'NovelFlow',hasData:v12HasUserData(state)});
+ // Read-after-write verification: do not publish the new cloud version unless every
+ // chunk can be read back and the reconstructed payload matches this device.
+ const verifySnap=await getDocs(chunkCol),verifyParts=verifySnap.docs.filter(d=>/^part_\\d{4}$/.test(d.id)).map(d=>({id:d.id,...d.data()})).sort((a,b)=>Number(a.index)-Number(b.index));
+ if(verifyParts.length!==chunks.length||verifyParts.some((p,i)=>Number(p.index)!==i||Number(p.total)!==chunks.length||p.data!==chunks[i]))
+   throw new Error('Cloud write verification failed. The new version was not published. Use Restore cloud copy or the cloud recovery copy before retrying.');
+ const verified=JSON.parse(verifyParts.map(p=>p.data).join(''));
+ if(!verified||!Array.isArray(verified.history)||!Array.isArray(verified.novels)||v13UniqueChapterCount(verified)!==v13UniqueChapterCount(payload))
+   throw new Error('Cloud read-back did not match the local library. The new version was not published.');
+ await setDoc(metaRef,{version:14,total:chunks.length,updatedAt:Date.now(),savedAt:Number(state._savedAt||Date.now()),chaptersRead:v13UniqueChapterCount(verified),novelsCount:(verified.novels||[]).length,product:'NovelFlow',hasData:v12HasUserData(verified)});
  v7CloudStatus('✓ Cloud backup updated · '+new Date().toLocaleTimeString());await v12RefreshCloudInfo();
 }
 async function v7CloudDownload(){
@@ -1651,36 +1659,52 @@ async function v12RestoreCloudRecovery(){
 }
 async function v7CloudSync(silent=false){
  if(!v7CloudUser||!v7Db||!v7Firebase)throw new Error('Connect Firebase and sign in first.');
- v7CloudStatus('Synchronising…');
- const {doc,getDoc,collection,getDocs,setDoc}=v7Firebase.dbMod,uid=v7CloudUser.uid,metaRef=doc(v7Db,'users',uid,'novelflow_meta','main'),meta=await getDoc(metaRef);
+ v7CloudStatus('Comparing local and cloud records…');
+ const {doc,getDoc,collection,getDocs,setDoc}=v7Firebase.dbMod,uid=v7CloudUser.uid,metaRef=doc(v7Db,'users',uid,'novelflow_meta','main');
+ const meta=await getDoc(metaRef);
  if(!meta.exists()){
-  // A missing metadata document does not mean there is no cloud data. Check the chunk collection first.
-  const orphanSnap=await getDocs(collection(v7Db,'users',uid,'novelflow_chunks'));
-  const orphanParts=orphanSnap.docs.filter(d=>/^part_\d{4}$/.test(d.id)).map(d=>d.data()).sort((a,b)=>a.index-b.index);
-  if(orphanParts.length){
-   const expected=Number(orphanParts[0].total||0);
-   if(!expected||orphanParts.length!==expected||orphanParts.some((part,i)=>part.index!==i||Number(part.total)!==expected))throw new Error('Cloud data exists but its index is incomplete. NovelFlow did not overwrite it. Use Restore cloud copy or contact support.');
-   const incoming=JSON.parse(orphanParts.map(p=>p.data).join(''));
-   if(!incoming||!Array.isArray(incoming.history)||!Array.isArray(incoming.novels))throw new Error('Cloud data exists but cannot be validated. Local data was left unchanged.');
-   if(v12HasUserData(incoming)&&!v12HasUserData(state)){
-    v7SuppressCloud=true;try{state={...state,...incoming,settings:{...state.settings,...(incoming.settings||{})}};localStorage.setItem(KEY,JSON.stringify(state));await idbSave();renderLibrary();renderLists();renderNotes();applySettings();if(state.current){currentText=state.current.source||'';currentTranslation=state.current.translation||'';currentUrl=state.current.url||'';currentTitle=state.current.title||'';renderReader()}}finally{v7SuppressCloud=false}
+   const snap=await getDocs(collection(v7Db,'users',uid,'novelflow_chunks'));
+   const orphan=snap.docs.filter(d=>/^part_\d{4}$/.test(d.id)).map(d=>d.data()).sort((x,y)=>Number(x.index)-Number(y.index));
+   if(orphan.length){
+     const total=Number(orphan[0].total||0);
+     if(!total||orphan.length!==total||orphan.some((x,i)=>Number(x.index)!==i||Number(x.total)!==total))throw new Error('Cloud chunks are incomplete. No data was overwritten.');
+     const incoming=JSON.parse(orphan.map(x=>x.data).join(''));
+     if(!incoming||!Array.isArray(incoming.novels)||!Array.isArray(incoming.history))throw new Error('Cloud data failed validation.');
+     const merged=v15MergeStates(state,incoming);await v15SaveMergedLocal(merged);
+     await setDoc(metaRef,{version:13,total,updatedAt:Date.now(),savedAt:Number(incoming._savedAt||Date.now()),chaptersRead:v13UniqueChapterCount(incoming),novelsCount:(incoming.novels||[]).length,product:'NovelFlow',hasData:v12HasUserData(incoming)});
+     if(!silent)v3Toast('Existing cloud data recovered');return;
    }
-   await setDoc(metaRef,{version:13,total:expected,updatedAt:Date.now(),savedAt:Number(incoming._savedAt||Date.now()),chaptersRead:v13UniqueChapterCount(incoming),novelsCount:(incoming.novels||[]).length,product:'NovelFlow',hasData:v12HasUserData(incoming)});
-   if(!silent)v3Toast('Existing cloud data recovered');return;
-  }
-  await v7CloudUpload(true);if(!silent)v3Toast('Local library uploaded to your cloud account');return;
+   await v7CloudUpload(true);if(!silent)v3Toast('Local library uploaded to cloud');return;
  }
- const cloudTime=Number(meta.data().savedAt||meta.data().updatedAt||0),localTime=Number(state._savedAt||0);
- const localHas=v12HasUserData(state),cloudHas=meta.data().hasData!==false && Number(meta.data().total||0)>0;
- // Always merge cloud-only records into this device before considering an upload.
- // This prevents an older/smaller local copy from rolling cloud history backwards.
- if(cloudHas){const snapshot=await v15ReadCloudSnapshot();if(snapshot&&!v15LocalContainsCloud(state,snapshot.data)){const merged=v15MergeStates(state,snapshot.data);await v15SaveMergedLocal(merged);v7CloudStatus('✓ Cloud records merged safely into this device. Uploading the combined copy…');}}
- 
- // Never overwrite a populated cloud library with an empty/new installation.
- if(cloudHas&&!localHas){const ok=await v7CloudDownload();if(ok){v7CloudStatus('✓ Existing cloud library restored to this device · '+new Date().toLocaleTimeString());if(!silent)v3Toast('Your cloud library was restored')}}
- else if(localHas&&!cloudHas){await v7CloudUpload(true);if(!silent)v3Toast('Local library uploaded to your cloud account')}
- else if(localTime>=cloudTime){await v7CloudUpload(true);if(!silent)v3Toast('Local library synced to cloud')}
- else{const ok=await v7CloudDownload();if(ok){v7CloudStatus('✓ Newer cloud library downloaded · '+new Date().toLocaleTimeString());if(!silent)v3Toast('Cloud library downloaded to this device')}}
+ const snapshot=await v15ReadCloudSnapshot();
+ if(!snapshot)throw new Error('Cloud metadata exists but no valid snapshot could be read.');
+ const cloud=snapshot.data;
+ const localHas=v12HasUserData(state),cloudHas=v12HasUserData(cloud);
+ if(cloudHas&&!localHas){await v7CloudDownload();if(!silent)v3Toast('Cloud library restored');return;}
+ if(!cloudHas&&localHas){await v7CloudUpload(true);if(!silent)v3Toast('Local library stored to cloud');return;}
+ // Always reconcile both sides. Preserve local-only AND cloud-only records, then
+ // upload the union when either side contributes records the other lacks.
+ const localHadCloud=v15LocalContainsCloud(state,cloud);
+ const cloudHadLocal=v15LocalContainsCloud(cloud,state);
+ const merged=v15MergeStates(state,cloud);
+ await v15SaveMergedLocal(merged);
+ if(!localHadCloud || !cloudHadLocal){
+   v7CloudStatus('Merging device and cloud history; verifying the combined backup…');
+   await v7CloudUpload(true);
+   if(!silent)v3Toast('Local and cloud libraries reconciled and stored');
+   return;
+ }
+ // No missing records: use timestamps only to choose the newer current-reading/settings snapshot.
+ const localTime=Number(state._savedAt||0),cloudTime=Number(cloud._savedAt||snapshot.meta.savedAt||snapshot.meta.updatedAt||0);
+ if(cloudTime>localTime){
+   const restored={...merged,...cloud,settings:{...(merged.settings||{}),...(cloud.settings||{})}};
+   await v15SaveMergedLocal(restored);
+   if(!silent)v3Toast('Cloud reading state refreshed');
+ }else{
+   await v7CloudUpload(true);
+   if(!silent)v3Toast('Cloud backup verified and refreshed');
+ }
+ v7CloudStatus('✓ Local and cloud records are reconciled · '+(state.history||[]).length+' history entries.');
 }
 
 })();
@@ -1722,7 +1746,7 @@ async function v7CloudSync(silent=false){
 </script>
 
 <script>
-/* NovelFlow V15.2 interaction layer: quick find + reading focus. */
+/* NovelFlow V15.3 interaction layer: quick find + reading focus. */
 (()=>{
  const $=id=>document.getElementById(id);
  const overlay=$('nfSearchOverlay'),input=$('nfSearchInput'),results=$('nfSearchResults');
