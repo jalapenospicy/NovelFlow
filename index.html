@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#172235">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>NovelFlow V11.5 — Speech Fix & Desktop Reader</title>
+<title>NovelFlow V14 — Faster Cloud Startup</title>
 <style>
 :root{--bg:#f3f5f9;--panel:#fff;--ink:#202938;--muted:#748096;--line:#e5e9f0;--accent:#667eea;--accent2:#8b5cf6;--soft:#eef0ff;--reader:#fff;--shadow:0 10px 30px #1722350c;--radius:18px}
 [data-theme="dark"]{--bg:#101722;--panel:#182333;--ink:#e8edf5;--muted:#9ba9bc;--line:#2b394c;--accent:#9aa8ff;--accent2:#b49aff;--soft:#29334d;--reader:#182333;--shadow:0 10px 30px #0003}
@@ -343,7 +343,7 @@ body:not([data-v3-page="home"]) #v7TopAccountPanel{display:none!important}
 </style>
 </head>
 <body>
-<div class="app" id="app" data-version="10.5"><div class="v3-topline"><div class="v3-brandmark">文</div><div class="v3-brandtext"><strong>NovelFlow</strong><small>Your personal reading space</small></div><button class="v3-top-action" id="quickTheme" aria-label="Change theme">◐</button></div>
+<div class="app" id="app" data-version="14"><div class="v3-topline"><div class="v3-brandmark">文</div><div class="v3-brandtext"><strong>NovelFlow</strong><small>Your personal reading space</small></div><button class="v3-top-action" id="quickTheme" aria-label="Change theme">◐</button></div>
   <section class="v7-cloud-panel v7-cloud-top" id="v7TopAccountPanel" aria-label="NovelFlow account and cloud sync">
     <div class="v7-cloud-top-copy">
       <div class="eyebrow">ACCOUNT &amp; CLOUD SYNC</div>
@@ -366,7 +366,7 @@ body:not([data-v3-page="home"]) #v7TopAccountPanel{display:none!important}
     <div class="v13-local-cloud-compare" id="v13LocalCloudCompare"><span>Current device · <b id="v13LocalReadCount">—</b> chapters read</span><span id="v13CompareStatus">Waiting for cloud data</span></div>
   </section>
   <header class="topbar">
-    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V12.1</span></div>
+    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V14</span></div>
     <div class="top-actions">
       <button class="iconbtn" id="themeQuick" title="Cycle theme">◐</button>
       <button class="iconbtn" id="historyQuick" title="Reading history">◷</button><button class="iconbtn" id="updatesQuick" title="What's new">✦ Updates</button>
@@ -622,6 +622,7 @@ body:not([data-v3-page="home"]) #v7TopAccountPanel{display:none!important}
           <article><span class="v8-change-tag improved">IMPROVED</span><h3>Mobile navigation</h3><p>Updates has its own navigation destination. The bottom bar is resized to accommodate six destinations.</p></article>
         </div><div class="v8-release-foot"><b>REMOVED:</b> No existing user-facing features were intentionally removed. <b>PRESERVED:</b> V7.2 Firebase sign-in, private Firestore paths, local storage key, IndexedDB mirror, translation providers, library, glossary, notes, bookmarks and JSON backup.</div></div>
         <div class="v8-release-card"><div class="v8-release-top"><strong>V7.2 · Account & Authentication</strong><span class="pill">Previous</span></div><ul><li>Google sign-in with Firebase popup authentication.</li><li>Account and cloud sync controls introduced.</li><li>Local reading remains available when signed out.</li></ul></div>
+      <div class="v8-release-card"><div class="v8-release-top"><strong>V14 · Faster Cloud Startup</strong><span class="pill">Latest</span></div><ul><li>Cloud account status and cloud summary now load independently of full-library synchronisation.</li><li>Previously retrieved cloud details are cached locally and displayed immediately on later visits while fresh metadata is checked.</li><li>Cloud summary refresh reads the compact metadata document instead of scanning every cloud chunk just to display statistics.</li><li>Slow or unavailable cloud reads show a clear temporary status rather than leaving the panel stuck on “Checking…”.</li></ul><div class="v8-release-foot"><b>PRESERVED:</b> Existing Google popup sign-in, Firestore paths, local storage, IndexedDB recovery, reading library and backup format.</div></div>
       <div class="v8-release-card"><div class="v8-release-top"><strong>V13 · Reading Progress &amp; Personal Library</strong><span class="pill">Latest</span></div><ul><li>Cloud panel now compares unique chapters read in the saved cloud snapshot against the current device.</li><li>Novel cards show per-novel chapter progress, last-read time and a Continue Reading shortcut.</li><li>Added chapter and passage bookmarks, plus searchable personal notes and highlights.</li><li>Bookmarks, notes and progress are included in local recovery, JSON backup and cloud sync.</li></ul><div class="v8-release-foot"><b>PRESERVED:</b> V12.1 Firebase sign-in, cloud recovery, automatic local recovery, existing library, glossary, translation tools and JSON backup.</div></div>
       <div class="panel" style="margin-top:12px"><div class="eyebrow">V12.1 · CLOUD VISIBILITY &amp; SYNC FIX</div><h3>Cloud version and storage details</h3><p>View the cloud backup version, last stored date and chunk count from the account panel. Fixed the missing Firestore getDoc import that caused automatic cloud sync to fail.</p></div></section>
     </main>
@@ -644,7 +645,7 @@ body:not([data-v3-page="home"]) #v7TopAccountPanel{display:none!important}
   <button class="v3-nav-item" data-page="updates"><span>✦</span><small>Updates</small></button>
 </nav>
 <div class="v3-toast" id="v3Toast" role="status" aria-live="polite"></div>
-<div class="footer">NovelFlow V13 · Cloud Comparison · Reading Progress · Bookmarks & Notes</div>
+<div class="footer">NovelFlow V14 · Cloud Comparison · Reading Progress · Bookmarks & Notes</div>
 </div>
 <script>
 (() => {
@@ -1365,16 +1366,29 @@ async function v7ConnectFirebase(config){
  const app=appMod.getApps().length?appMod.getApp():appMod.initializeApp(config);
  v7Auth=authMod.getAuth(app);v7Db=dbMod.getFirestore(app);
  v7Firebase={authMod,dbMod};
- // Keep the Google session on this browser/device without relying on redirect state.
- try{await authMod.setPersistence(v7Auth,authMod.browserLocalPersistence)}catch(persistError){console.warn('Firebase local persistence unavailable:',persistError)}
+ // Register auth observation immediately; persistence setup must not delay cloud UI startup.
  if(!v7AuthReady){
   v7AuthReady=true;
-  authMod.onAuthStateChanged(v7Auth,async user=>{
+  authMod.onAuthStateChanged(v7Auth,user=>{
    v7CloudUser=user||null;v7RenderAccount();
-   if(user){v7CloudStatus('Signed in. Checking your private cloud library…');try{await v7CloudSync(true);await v12RefreshCloudInfo()}catch(e){v7CloudStatus('Signed in, but sync needs attention: '+e.message,true);await v12RefreshCloudInfo()}}
-   else v7CloudStatus('Signed out. Your local library remains available.');
+   if(user){
+    v12RenderCachedCloudInfo(user);
+    v7CloudStatus('Signed in. Refreshing cloud details…');
+    // Cloud metadata and library synchronisation run independently. A slow full-library
+    // sync no longer blocks the small cloud-version panel from appearing.
+    v12RefreshCloudInfo().catch(()=>{});
+    v7CloudSync(true).then(()=>v12RefreshCloudInfo()).catch(e=>{
+     v7CloudStatus('Signed in, but sync needs attention: '+e.message,true);
+     v12RefreshCloudInfo().catch(()=>{});
+    });
+   }else{
+    v7CloudStatus('Signed out. Your local library remains available.');
+    v12RefreshCloudInfo().catch(()=>{});
+   }
   });
  }
+ // Set browser persistence in the background so a slow storage adapter cannot hold up auth UI.
+ authMod.setPersistence(v7Auth,authMod.browserLocalPersistence).catch(e=>console.warn('Firebase local persistence unavailable:',e));
 }
 async function v7InitFirebaseUI(){
  try{await v7ConnectFirebase(NOVELFLOW_FIREBASE_CONFIG);v7CloudStatus('✓ Connected to NovelFlow Firebase. Sign in with Google to enable cloud sync.')}catch(e){v7CloudStatus('Firebase connection failed: '+e.message,true)}
@@ -1398,29 +1412,54 @@ async function v7InitFirebaseUI(){
   }
  };
 
-$('v7SyncNow').onclick=()=>v7CloudSync(false).catch(e=>v7CloudStatus('Sync failed: '+e.message,true));$('v12RestoreCloud').onclick=()=>v12RestoreCloudRecovery().catch(e=>v7CloudStatus('Cloud restore failed: '+e.message,true));
+$('v7SyncNow').onclick=()=>{v7CloudStatus('Synchronising your library…');v12RefreshCloudInfo();v7CloudSync(false).then(()=>v12RefreshCloudInfo()).catch(e=>v7CloudStatus('Sync failed: '+e.message,true))};$('v12RestoreCloud').onclick=()=>v12RestoreCloudRecovery().catch(e=>v7CloudStatus('Cloud restore failed: '+e.message,true));
  $('v7SignOut').onclick=async()=>{if(!v7Auth)return;try{await v7Firebase.authMod.signOut(v7Auth)}catch(e){v7CloudStatus('Sign-out failed: '+e.message,true)}};
  v7RenderAccount();
 }
 function v7ChunkString(str,size=150000){const out=[];for(let i=0;i<str.length;i+=size)out.push(str.slice(i,i+size));return out.length?out:['{}']}
 function v13UniqueChapterCount(data){const rows=Array.isArray(data?.history)?data.history:[];const seen=new Set();for(const x of rows){const key=String(x.url||[x.novelId||'',x.title||'',x.at||''].join('|'));if(key)seen.add(key)}return seen.size}
 function v13LocalUniqueChapterCount(){return v13UniqueChapterCount(state)}
-async function v12RefreshCloudInfo(){
+function v12CloudCacheKey(user){return 'novelflow_cloud_info_'+String(user?.uid||'local')}
+function v12RenderCachedCloudInfo(user){
  const version=$('v12CloudVersion'),stored=$('v12CloudStored'),chunks=$('v12CloudChunks');
  if(!version||!stored||!chunks)return;
  const localCount=v13LocalUniqueChapterCount();if($('v13LocalReadCount'))$('v13LocalReadCount').textContent=localCount.toLocaleString();
- if(!v7CloudUser||!v7Db||!v7Firebase){version.textContent='Not connected';stored.textContent='—';chunks.textContent='—';if($('v13CloudReadCount'))$('v13CloudReadCount').textContent='—';if($('v13CloudNovelCount'))$('v13CloudNovelCount').textContent='—';if($('v13CompareStatus'))$('v13CompareStatus').textContent='Sign in to compare with cloud';return}
  try{
-  const {doc,getDoc,collection,getDocs}=v7Firebase.dbMod;
-  const snap=await getDoc(doc(v7Db,'users',v7CloudUser.uid,'novelflow_meta','main'));
-  if(!snap.exists()){version.textContent='No cloud copy';stored.textContent='Not stored yet';chunks.textContent='—';if($('v13CloudReadCount'))$('v13CloudReadCount').textContent='0';if($('v13CloudNovelCount'))$('v13CloudNovelCount').textContent='0';if($('v13CompareStatus'))$('v13CompareStatus').textContent='No saved cloud snapshot yet';return}
-  const d=snap.data()||{},stamp=Number(d.updatedAt||d.savedAt||0);
-  version.textContent='V'+(d.version||'Unknown')+(d.hasData===false?' · Empty':'');stored.textContent=stamp?new Date(stamp).toLocaleString():'Timestamp unavailable';chunks.textContent=Number.isFinite(Number(d.total))?String(d.total):'—';
-  let cloudCount=Number.isFinite(Number(d.chaptersRead))?Number(d.chaptersRead):null;
-  if(cloudCount===null){const partsSnap=await getDocs(collection(v7Db,'users',v7CloudUser.uid,'novelflow_chunks'));const parts=partsSnap.docs.filter(x=>/^part_\d{4}$/.test(x.id)).map(x=>x.data()).sort((a,b)=>a.index-b.index);if(parts.length===Number(d.total)){const cloud=JSON.parse(parts.map(x=>x.data).join(''));cloudCount=v13UniqueChapterCount(cloud)}}
-  if($('v13CloudReadCount'))$('v13CloudReadCount').textContent=cloudCount===null?'Unavailable':cloudCount.toLocaleString();if($('v13CloudNovelCount'))$('v13CloudNovelCount').textContent=Number(d.novelsCount??0).toLocaleString();
-  if($('v13CompareStatus'))$('v13CompareStatus').textContent=cloudCount===null?'Could not calculate cloud count':localCount===cloudCount?'✓ Chapter counts match':(localCount>cloudCount?(localCount-cloudCount)+' more on this device':(cloudCount-localCount)+' more in cloud');
- }catch(e){version.textContent='Unavailable';stored.textContent='Could not retrieve';chunks.textContent='—';if($('v13CloudReadCount'))$('v13CloudReadCount').textContent='Unavailable';if($('v13CloudNovelCount'))$('v13CloudNovelCount').textContent='Unavailable';if($('v13CompareStatus'))$('v13CompareStatus').textContent='Cloud comparison unavailable'}
+  const raw=localStorage.getItem(v12CloudCacheKey(user));
+  if(raw){const d=JSON.parse(raw);version.textContent=d.versionLabel||'Cached';stored.textContent=d.storedLabel||'Previously checked';chunks.textContent=d.chunksLabel||'—';
+   if($('v13CloudReadCount'))$('v13CloudReadCount').textContent=d.readCountLabel||'—';if($('v13CloudNovelCount'))$('v13CloudNovelCount').textContent=d.novelCountLabel||'—';
+   if($('v13CompareStatus'))$('v13CompareStatus').textContent=d.compareLabel||'Refreshing cloud details…';return true;}
+ }catch(e){console.warn('Cloud info cache unavailable:',e)}
+ version.textContent=user?'Refreshing…':'Not connected';stored.textContent='—';chunks.textContent='—';
+ if($('v13CloudReadCount'))$('v13CloudReadCount').textContent='—';if($('v13CloudNovelCount'))$('v13CloudNovelCount').textContent='—';
+ if($('v13CompareStatus'))$('v13CompareStatus').textContent=user?'Loading cloud summary…':'Sign in to compare with cloud';return false;
+}
+async function v12RefreshCloudInfo(){
+ const version=$('v12CloudVersion'),stored=$('v12CloudStored'),chunks=$('v12CloudChunks');
+ if(!version||!stored||!chunks)return;
+ const user=v7CloudUser,localCount=v13LocalUniqueChapterCount();if($('v13LocalReadCount'))$('v13LocalReadCount').textContent=localCount.toLocaleString();
+ if(!user||!v7Db||!v7Firebase){version.textContent='Not connected';stored.textContent='—';chunks.textContent='—';if($('v13CloudReadCount'))$('v13CloudReadCount').textContent='—';if($('v13CloudNovelCount'))$('v13CloudNovelCount').textContent='—';if($('v13CompareStatus'))$('v13CompareStatus').textContent='Sign in to compare with cloud';return}
+ try{
+  const {doc,getDoc}=v7Firebase.dbMod;
+  const snap=await getDoc(doc(v7Db,'users',user.uid,'novelflow_meta','main'));
+  let cache;
+  if(!snap.exists()){
+   version.textContent='No cloud copy';stored.textContent='Not stored yet';chunks.textContent='—';
+   if($('v13CloudReadCount'))$('v13CloudReadCount').textContent='0';if($('v13CloudNovelCount'))$('v13CloudNovelCount').textContent='0';if($('v13CompareStatus'))$('v13CompareStatus').textContent='No saved cloud snapshot yet';
+   cache={versionLabel:'No cloud copy',storedLabel:'Not stored yet',chunksLabel:'—',readCountLabel:'0',novelCountLabel:'0',compareLabel:'No saved cloud snapshot yet'};
+  }else{
+   const d=snap.data()||{},stamp=Number(d.updatedAt||d.savedAt||0),cloudCount=Number.isFinite(Number(d.chaptersRead))?Number(d.chaptersRead):null;
+   version.textContent='V'+(d.version||'Unknown')+(d.hasData===false?' · Empty':'');stored.textContent=stamp?new Date(stamp).toLocaleString():'Timestamp unavailable';chunks.textContent=Number.isFinite(Number(d.total))?String(d.total):'—';
+   if($('v13CloudReadCount'))$('v13CloudReadCount').textContent=cloudCount===null?'Not recorded':cloudCount.toLocaleString();if($('v13CloudNovelCount'))$('v13CloudNovelCount').textContent=Number(d.novelsCount??0).toLocaleString();
+   const compare=cloudCount===null?'Cloud chapter count not recorded':localCount===cloudCount?'✓ Chapter counts match':(localCount>cloudCount?(localCount-cloudCount)+' more on this device':(cloudCount-localCount)+' more in cloud');if($('v13CompareStatus'))$('v13CompareStatus').textContent=compare;
+   cache={versionLabel:version.textContent,storedLabel:stored.textContent,chunksLabel:chunks.textContent,readCountLabel:cloudCount===null?'Not recorded':cloudCount.toLocaleString(),novelCountLabel:Number(d.novelsCount??0).toLocaleString(),compareLabel:compare};
+  }
+  try{localStorage.setItem(v12CloudCacheKey(user),JSON.stringify(cache))}catch(e){console.warn('Unable to cache cloud summary:',e)}
+ }catch(e){
+  // Keep a previously cached summary visible instead of replacing it with a blank/error state.
+  const hadCache=v12RenderCachedCloudInfo(user);
+  if(!hadCache){version.textContent='Temporarily unavailable';stored.textContent='Retry with Sync';chunks.textContent='—';if($('v13CloudReadCount'))$('v13CloudReadCount').textContent='—';if($('v13CloudNovelCount'))$('v13CloudNovelCount').textContent='—';if($('v13CompareStatus'))$('v13CompareStatus').textContent='Cloud summary could not be reached. Your local library is safe.'}
+ }
 }
 async function v7CloudUpload(silent=false){
  if(!v7CloudUser||!v7Db||!v7Firebase)return;
