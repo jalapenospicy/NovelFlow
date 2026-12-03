@@ -341,7 +341,7 @@ body:not([data-v3-page="home"]) #v7TopAccountPanel{display:none!important}
 @media(max-width:650px){.v13-cloud-info{grid-template-columns:repeat(2,minmax(0,1fr))}.v13-cloud-info>div:first-child{grid-column:auto}}
 
 
-/* V15.4 — unified reading workspace refresh */
+/* V15.5 — unified reading workspace refresh */
 :root{--radius:20px;--shadow:0 8px 28px rgba(25,39,70,.055)}
 body{letter-spacing:-.008em;background:color-mix(in srgb,var(--bg) 94%,var(--accent) 6%)}
 .app{max-width:1320px;padding:20px 22px 104px}
@@ -410,7 +410,7 @@ body.reader-focus .reader-controls{display:flex}
     </div>
     <div class="v7-cloud-top-actions">
       <button class="primary" id="v7GoogleSignIn">Continue with Google</button>
-      <button class="secondary" id="v7SyncNow" disabled>↻ Sync</button><button class="primary" id="v15StoreCloud" disabled>⇧ Store to cloud</button><button class="secondary" id="v12RestoreCloud" disabled>↺ Restore cloud copy</button>
+      <button class="secondary" id="v7SyncNow" disabled>↻ Sync</button><button class="primary" id="v15StoreCloud" disabled>⇧ Store to cloud</button><button class="secondary" id="v12RestoreCloud" disabled>↺ Restore cloud copy</button><button class="secondary" id="v155RecoverLocal" disabled>↶ Recover previous local copy</button>
       <button class="secondary" id="v7SignOut" disabled>Sign out</button>
     </div>
     <div id="v7CloudStatus" class="v4-flow-status v7-cloud-top-status" aria-live="polite">Connecting securely to NovelFlow cloud…</div>
@@ -423,7 +423,7 @@ body.reader-focus .reader-controls{display:flex}
     <div class="v13-local-cloud-compare" id="v13LocalCloudCompare"><span>Current device · <b id="v13LocalReadCount">—</b> chapters read</span><span id="v13CompareStatus">Waiting for cloud data</span></div>
   </section>
   <header class="topbar">
-    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V15.4</span></div>
+    <div class="brand"><div class="logo">文</div><span>NovelFlow</span><span class="pill">V15.5</span></div>
     <div class="top-actions">
       <button class="iconbtn" id="nfSearchOpen" title="Search NovelFlow" aria-label="Search NovelFlow">⌕</button>
       <button class="iconbtn" id="nfFocusToggle" title="Toggle reading focus" aria-label="Toggle reading focus">⛶</button>
@@ -650,7 +650,7 @@ body.reader-focus .reader-controls{display:flex}
         </div>
       </section>
 
-      <section class="panel v3-page-section v8-updates-panel" data-page="updates" id="updatesPanel"><div class="v11-release-card"><div class="v8-release-top"><strong>V15 · Protected Cloud Sync</strong><span class="pill">Latest</span></div><ul><li>Added separate Store to Cloud and Restore Cloud Copy actions.</li><li>Before any upload, NovelFlow checks whether cloud records are missing from this device and blocks a potentially destructive overwrite.</li><li>Sync merges cloud-only novels, chapters, reading history, saved items, glossary entries, notes, bookmarks and chapter queue items into local storage before considering an upload.</li><li>Cloud restore now merges rather than replacing existing local records.</li><li>Cloud backup validation checks metadata and all chunks before changing local data.</li></ul><p class="hint">For safety, if a cloud snapshot is incomplete or this device is missing cloud records, upload is paused. Restore/merge first, then use Store to Cloud.</p></div><div class="v11-release-card"><div class="v8-release-top"><strong>V12 · Data Recovery & Stable Reading</strong><span class="pill">Latest</span></div><ul><li>Automatic recovery snapshots are saved locally to IndexedDB as your NovelFlow data changes.</li><li>Added Restore Latest Automatic Recovery in More → Data & Backup.</li><li>Cloud sync now protects populated cloud data from being overwritten by an empty installation.</li><li>Previous cloud snapshots are archived automatically before cloud data is replaced, with a Restore Cloud Copy action.</li><li>Removed Text-to-Speech and Continuous Reading.</li><li>Fixed next-chapter navigation so the reader returns to the top after chapter content and layout finish updating.</li></ul><p class="hint">Automatic local recovery stays on this browser/device. Cloud recovery requires Google sign-in and successful Firestore sync. Download a JSON backup occasionally and keep it somewhere safe.</p></div><div class="v11-release-card"><div class="v8-release-top"><strong>V11.5 · Speech Reliability & Desktop Reader</strong><span class="pill">Latest</span></div><ul><li>Previous, Top and Next chapter controls remain visible while scrolling in the Read section, positioned above the mobile bottom navigation.</li><li>Added device-native text-to-speech for translated text, original text, or both.</li><li>Speech controls include language selection, playback speed, pause/resume, stop and progress.</li><li>Rebuilt text-to-speech with shorter utterance segments, delayed voice-list handling, voice-language matching, playback recovery and clearer error status.</li><li>Refined tablet and desktop reading layout with a wider, centred reading workspace, improved text measure, spacing and responsive controls.</li></ul><p class="hint">Speech voices are supplied by the browser and Android device. Availability and voice quality depend on installed system voices and browser support.</p></div>
+      <section class="panel v3-page-section v8-updates-panel" data-page="updates" id="updatesPanel"><div class="v11-release-card"><div class="v8-release-top"><strong>V15.5 · Manual Approval & Non-destructive History</strong><span class="pill">Latest</span></div><ul><li>Cloud sign-in is read-only. No automatic upload, restore or merge runs on login or when reading progress is saved.</li><li>Sync and Store show a count preview and require explicit approval before changing cloud or local data.</li><li>Reading-history merge keys preserve repeated visits to the same chapter instead of deduplicating solely by URL.</li><li>Added recovery of the previous local IndexedDB snapshot.</li><li>Added separate Store to Cloud and Restore Cloud Copy actions.</li><li>Before any upload, NovelFlow checks whether cloud records are missing from this device and blocks a potentially destructive overwrite.</li><li>Sync merges cloud-only novels, chapters, reading history, saved items, glossary entries, notes, bookmarks and chapter queue items into local storage before considering an upload.</li><li>Cloud restore now merges rather than replacing existing local records.</li><li>Cloud backup validation checks metadata and all chunks before changing local data.</li></ul><p class="hint">For safety, if a cloud snapshot is incomplete or this device is missing cloud records, upload is paused. Restore/merge first, then use Store to Cloud.</p></div><div class="v11-release-card"><div class="v8-release-top"><strong>V12 · Data Recovery & Stable Reading</strong><span class="pill">Latest</span></div><ul><li>Automatic recovery snapshots are saved locally to IndexedDB as your NovelFlow data changes.</li><li>Added Restore Latest Automatic Recovery in More → Data & Backup.</li><li>Cloud sync now protects populated cloud data from being overwritten by an empty installation.</li><li>Previous cloud snapshots are archived automatically before cloud data is replaced, with a Restore Cloud Copy action.</li><li>Removed Text-to-Speech and Continuous Reading.</li><li>Fixed next-chapter navigation so the reader returns to the top after chapter content and layout finish updating.</li></ul><p class="hint">Automatic local recovery stays on this browser/device. Cloud recovery requires Google sign-in and successful Firestore sync. Download a JSON backup occasionally and keep it somewhere safe.</p></div><div class="v11-release-card"><div class="v8-release-top"><strong>V11.5 · Speech Reliability & Desktop Reader</strong><span class="pill">Latest</span></div><ul><li>Previous, Top and Next chapter controls remain visible while scrolling in the Read section, positioned above the mobile bottom navigation.</li><li>Added device-native text-to-speech for translated text, original text, or both.</li><li>Speech controls include language selection, playback speed, pause/resume, stop and progress.</li><li>Rebuilt text-to-speech with shorter utterance segments, delayed voice-list handling, voice-language matching, playback recovery and clearer error status.</li><li>Refined tablet and desktop reading layout with a wider, centred reading workspace, improved text measure, spacing and responsive controls.</li></ul><p class="hint">Speech voices are supplied by the browser and Android device. Availability and voice quality depend on installed system voices and browser support.</p></div>
         <div class="eyebrow">VERSION NOTES</div><h2>What's new in NovelFlow V12.5</h2>
         <p class="hint">A dedicated change log for every release. This page records what was added, improved, changed or removed.</p>
         <div class="v8-release-card"><div class="v8-release-top"><strong>V10.5 · Mobile layout refinement</strong><span class="pill">Current</span></div><div class="v8-change-grid">
@@ -708,7 +708,7 @@ body.reader-focus .reader-controls{display:flex}
  <div class="nf-search-box"><div class="nf-search-head"><div><div class="eyebrow">QUICK FIND</div><h2 id="nfSearchTitle">Find in NovelFlow</h2></div><button class="iconbtn" id="nfSearchClose" type="button" aria-label="Close search">✕</button></div>
  <input id="nfSearchInput" type="search" placeholder="Search novels, chapters, notes…" autocomplete="off"><div class="nf-search-hint">Search your visible library, saved chapters and notes. Press Esc to close.</div><div id="nfSearchResults" class="nf-search-results" aria-live="polite"></div></div>
 </section>
-<div class="footer">NovelFlow V15.4 · Refined Reading Workspace · Protected Cloud Sync</div>
+<div class="footer">NovelFlow V15.5 · Refined Reading Workspace · Protected Cloud Sync</div>
 </div>
 <script>
 (() => {
@@ -718,7 +718,7 @@ let state={chapters:[],history:[],saved:[],glossary:[],novels:[],notes:[],bookma
 let currentText='', currentTranslation='', currentUrl='', currentTitle='';
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');state={...state,...s,chapterQueue:Array.isArray(s.chapterQueue)?s.chapterQueue:[],novels:Array.isArray(s.novels)?s.novels.map(n=>({genre:'',tags:[],status:'reading',rating:0,description:'',language:'Chinese',source:'',...n})):[],notes:Array.isArray(s.notes)?s.notes:[],bookmarks:Array.isArray(s.bookmarks)?s.bookmarks:[],settings:{...state.settings,...(s.settings||{})}}}catch(e){}}
 let v7SuppressCloud=false,v7CloudTimer=null,v7CloudUser=null,v7Firebase=null,v7Auth=null,v7Db=null,v7AuthReady=false,v7AutoNextBusy=false,v7LastAutoNextChapter='';
-function persist(){state._savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){setStatus('Local browser storage is full. Use Export backup and clear older saved chapters.','error')}idbSave().catch(()=>{});if(!v7SuppressCloud&&v7CloudUser&&v7Db){clearTimeout(v7CloudTimer);v7CloudTimer=setTimeout(()=>v7CloudUpload(true).catch(e=>v7CloudStatus('Automatic cloud sync failed: '+e.message,true)),2500)}}
+function persist(){state._savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){setStatus('Local browser storage is full. Use Export backup and clear older saved chapters.','error')}idbSave().catch(()=>{});/* Cloud writes are manual only. Local reading progress must never trigger a silent cloud overwrite. */}
 
 const IDB_NAME='NovelFlowV3DB',IDB_STORE='app';
 function openNovelDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window))return reject(new Error('IndexedDB unavailable'));const req=indexedDB.open(IDB_NAME,2);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(IDB_STORE))db.createObjectStore(IDB_STORE);if(!db.objectStoreNames.contains('recovery'))db.createObjectStore('recovery')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
@@ -1416,8 +1416,8 @@ const NOVELFLOW_FIREBASE_CONFIG={
 function v7CloudStatus(message,error=false){const el=$('v7CloudStatus');if(el){el.textContent=message;el.style.color=error?'#b33':'var(--muted)'} }
 function v7RenderAccount(){
  const stateEl=$('v7AccountState'),info=$('v7UserInfo'),sign=$('v7GoogleSignIn'),sync=$('v7SyncNow'),out=$('v7SignOut');
- if(v7CloudUser){stateEl.textContent='✓ Signed in · '+(v7CloudUser.displayName||v7CloudUser.email||'Google account');info.textContent=(v7CloudUser.email||'')+' · Private cloud storage linked to this account.';sign.textContent='Signed in with Google';sign.disabled=true;sync.disabled=false;if($('v12RestoreCloud'))$('v12RestoreCloud').disabled=false;if($('v15StoreCloud'))$('v15StoreCloud').disabled=false;out.disabled=false}
- else{stateEl.textContent='Not signed in · Local mode';info.textContent='Sign in with Google to synchronise your library across supported browsers and devices.';sign.textContent='Continue with Google';sign.disabled=false;sync.disabled=true;if($('v12RestoreCloud'))$('v12RestoreCloud').disabled=true;if($('v15StoreCloud'))$('v15StoreCloud').disabled=true;out.disabled=true}
+ if(v7CloudUser){stateEl.textContent='✓ Signed in · '+(v7CloudUser.displayName||v7CloudUser.email||'Google account');info.textContent=(v7CloudUser.email||'')+' · Private cloud storage linked to this account.';sign.textContent='Signed in with Google';sign.disabled=true;sync.disabled=false;if($('v12RestoreCloud'))$('v12RestoreCloud').disabled=false;if($('v15StoreCloud'))$('v15StoreCloud').disabled=false;if($('v155RecoverLocal'))$('v155RecoverLocal').disabled=false;out.disabled=false}
+ else{stateEl.textContent='Not signed in · Local mode';info.textContent='Sign in with Google to synchronise your library across supported browsers and devices.';sign.textContent='Continue with Google';sign.disabled=false;sync.disabled=true;if($('v12RestoreCloud'))$('v12RestoreCloud').disabled=true;if($('v15StoreCloud'))$('v15StoreCloud').disabled=true;if($('v155RecoverLocal'))$('v155RecoverLocal').disabled=false;out.disabled=true}
 }
 async function v7ConnectFirebase(config){
  if(!config||!config.apiKey||!config.authDomain||!config.projectId||!config.appId)throw new Error('Firebase config is incomplete. Include apiKey, authDomain, projectId and appId.');
@@ -1437,12 +1437,10 @@ async function v7ConnectFirebase(config){
    if(user){
     v12RenderCachedCloudInfo(user);
     v7CloudStatus('Signed in. Refreshing cloud details…');
-    // Cloud metadata and library synchronisation run independently. A slow full-library
-    // sync no longer blocks the small cloud-version panel from appearing.
-    v12RefreshCloudInfo().catch(()=>{});
-    v7CloudSync(true).then(()=>v12RefreshCloudInfo()).catch(e=>{
-     v7CloudStatus('Signed in, but sync needs attention: '+e.message,true);
-     v12RefreshCloudInfo().catch(()=>{});
+    // Sign-in is read-only: show cloud metadata but never merge, restore or upload
+    // until the user reviews the comparison and explicitly approves Sync.
+    v12RefreshCloudInfo().then(()=>v7CloudStatus('Signed in. Cloud checked read-only. Review the counts, then press Sync to preview changes.')).catch(()=>{
+     v7CloudStatus('Signed in. Cloud status is unavailable; local reading data has not been changed.',true);
     });
    }else{
     v7CloudStatus('Signed out. Your local library remains available.');
@@ -1475,23 +1473,30 @@ async function v7InitFirebaseUI(){
   }
  };
 
-$('v7SyncNow').onclick=()=>{v7CloudStatus('Checking local and cloud records before syncing…');v12RefreshCloudInfo();v7CloudSync(false).then(()=>v12RefreshCloudInfo()).catch(e=>v7CloudStatus('Sync paused safely: '+e.message,true))};$('v15StoreCloud').onclick=async()=>{const b=$('v15StoreCloud');b.disabled=true;try{v7CloudStatus('Merging local and cloud records before storing…');const cloud=await v15ReadCloudSnapshot();if(cloud){const merged=v15MergeStates(state,cloud.data);await v15SaveMergedLocal(merged);}await v7CloudUpload(false,true);const check=await v15ReadCloudSnapshot();if(!check||!v15LocalContainsCloud(check.data,state)||!v15LocalContainsCloud(state,check.data))throw new Error('Post-store verification failed: the two libraries still differ. The previous recovery copy was retained.');v7CloudStatus('✓ Store verified · '+v13UniqueChapterCount(check.data)+' unique chapters · '+check.data.history.length+' history records.');}catch(e){v7CloudStatus('Store not confirmed: '+e.message,true)}finally{b.disabled=!v7CloudUser}};$('v12RestoreCloud').onclick=async()=>{const b=$('v12RestoreCloud');try{if(!confirm('Restore the cloud backup into this device? Cloud history and current reading position will be applied. Local-only records will be retained. A local safety copy will be created first.'))return;b.disabled=true;const ok=await v7CloudDownload();if(ok){v7CloudStatus('✓ Cloud restored to this device. Reading history and current chapter were refreshed.');v3Toast('Cloud history and reading position restored')}else v7CloudStatus('No cloud backup exists yet. Local data was not changed.',true);await v12RefreshCloudInfo()}catch(e){v7CloudStatus('Cloud restore failed: '+e.message,true)}finally{b.disabled=!v7CloudUser}};
+$('v7SyncNow').onclick=async()=>{
+ const b=$('v7SyncNow');b.disabled=true;
+ try{
+  v7CloudStatus('Preparing a read-only comparison. No data will be changed…');
+  const cloud=await v15ReadCloudSnapshot();
+  const localHistory=Array.isArray(state.history)?state.history.length:0;
+  const cloudHistory=cloud&&Array.isArray(cloud.data.history)?cloud.data.history.length:0;
+  const localNovels=(state.novels||[]).length,cloudNovels=cloud?(cloud.data.novels||[]).length:0;
+  const preview='SYNC PREVIEW — NO CHANGES HAVE BEEN MADE\n\nLocal history: '+localHistory+' records\nCloud history: '+cloudHistory+' records\nLocal novels: '+localNovels+'\nCloud novels: '+cloudNovels+'\n\nIf you continue, NovelFlow will merge both copies and retain separate history visits. It will not intentionally delete local-only or cloud-only records.\n\nProceed with merge and cloud upload?';
+  if(!confirm(preview)){v7CloudStatus('Sync cancelled. Local and cloud data were not changed.');return;}
+  await v7CloudSync(false);
+  await v12RefreshCloudInfo();
+ }catch(e){v7CloudStatus('Sync stopped. No automatic reset was performed: '+e.message,true)}
+ finally{b.disabled=!v7CloudUser}
+};$('v15StoreCloud').onclick=async()=>{const b=$('v15StoreCloud');b.disabled=true;try{const previewCloud=await v15ReadCloudSnapshot();const lh=(state.history||[]).length,ch=previewCloud?(previewCloud.data.history||[]).length:0;if(!confirm('STORE PREVIEW — no changes have been made yet.\n\nLocal history: '+lh+' records\nCloud history: '+ch+' records\n\nMerge both copies and store the combined backup?'))return;v7CloudStatus('Merging local and cloud records before storing…');const cloud=await v15ReadCloudSnapshot();if(cloud){const merged=v15MergeStates(state,cloud.data);await v15SaveMergedLocal(merged);}await v7CloudUpload(false,true);const check=await v15ReadCloudSnapshot();if(!check||!v15LocalContainsCloud(check.data,state)||!v15LocalContainsCloud(state,check.data))throw new Error('Post-store verification failed: the two libraries still differ. The previous recovery copy was retained.');v7CloudStatus('✓ Store verified · '+v13UniqueChapterCount(check.data)+' unique chapters · '+check.data.history.length+' history records.');}catch(e){v7CloudStatus('Store not confirmed: '+e.message,true)}finally{b.disabled=!v7CloudUser}};$('v12RestoreCloud').onclick=async()=>{const b=$('v12RestoreCloud');try{if(!confirm('Restore the cloud backup into this device? Cloud history and current reading position will be applied. Local-only records will be retained. A local safety copy will be created first.'))return;b.disabled=true;const ok=await v7CloudDownload();if(ok){v7CloudStatus('✓ Cloud restored to this device. Reading history and current chapter were refreshed.');v3Toast('Cloud history and reading position restored')}else v7CloudStatus('No cloud backup exists yet. Local data was not changed.',true);await v12RefreshCloudInfo()}catch(e){v7CloudStatus('Cloud restore failed: '+e.message,true)}finally{b.disabled=!v7CloudUser}};
+ $('v155RecoverLocal').onclick=async()=>{const b=$('v155RecoverLocal');b.disabled=true;try{await v155RecoverPreviousLocal()}catch(e){v7CloudStatus('Local recovery failed: '+e.message,true)}finally{b.disabled=false}};
  $('v7SignOut').onclick=async()=>{if(!v7Auth)return;try{await v7Firebase.authMod.signOut(v7Auth)}catch(e){v7CloudStatus('Sign-out failed: '+e.message,true)}};
  v7RenderAccount();
 }
 function v7ChunkString(str,size=150000){const out=[];for(let i=0;i<str.length;i+=size)out.push(str.slice(i,i+size));return out.length?out:['{}']}
 function v13UniqueChapterCount(data){
- const rows=Array.isArray(data?.history)?data.history:[];
- const seen=new Set();
- for(const x of rows){
-  if(!x)continue;
-  const novel=String(x.novelId||x.novel||x.novelTitle||'').trim().toLowerCase();
-  const chapter=String(x.chapterId||x.chapter||x.chapterTitle||x.title||'').trim().toLowerCase();
-  const url=String(x.url||x.chapterUrl||'').trim();
-  const key=url||([novel,chapter].filter(Boolean).join('|'))||String(x.id||'').trim()||JSON.stringify(x);
-  if(key)seen.add(key);
- }
- return seen.size;
+ // This display represents retained reading-history records. Do not reduce it
+ // by URL: revisiting a chapter must not make earlier history disappear.
+ return Array.isArray(data?.history)?data.history.length:0;
 }
 function v13LocalUniqueChapterCount(){return v13UniqueChapterCount(state)}
 function v12CloudCacheKey(user){return 'novelflow_cloud_info_'+String(user?.uid||'local')}
@@ -1536,18 +1541,28 @@ async function v12RefreshCloudInfo(){
   if(!hadCache){version.textContent='Temporarily unavailable';stored.textContent='Retry with Sync';chunks.textContent='—';if($('v13CloudReadCount'))$('v13CloudReadCount').textContent='—';if($('v13CloudNovelCount'))$('v13CloudNovelCount').textContent='—';if($('v13CompareStatus'))$('v13CompareStatus').textContent='Cloud summary could not be reached. Your local library is safe.'}
  }
 }
-function v15RecordKey(x){
+function v15RecordKey(x,collectionName=''){
  if(!x||typeof x!=='object')return String(x);
- return String(x.id||x.url||x.key||x.novelId&&x.chapterId&&`${x.novelId}|${x.chapterId}`||x.cn&&x.en&&`${x.cn}|${x.en}`||x.title&&x.at&&`${x.title}|${x.at}`||JSON.stringify(x));
+ if(collectionName==='history'){
+   // A chapter URL can appear multiple times in reading history. Preserve each
+   // visit using its timestamp/record ID instead of treating URL as the identity.
+   return String(x.id||x.recordId||x.key||
+     (x.at!=null?[x.url||'',x.novelId||x.novel||'',x.title||x.chapter||'',x.at].join('|'):
+      (x.url||'')+'|'+JSON.stringify(x)));
+ }
+ return String(x.id||x.key||
+   (x.novelId&&x.chapterId&&`${x.novelId}|${x.chapterId}`)||
+   (x.url&&x.at!=null?`${x.url}|${x.at}`:'')||
+   (x.title&&x.at!=null?`${x.title}|${x.at}`:'')||JSON.stringify(x));
 }
-function v15MergeArray(local,cloud){
- const out=Array.isArray(local)?local.slice():[],seen=new Set(out.map(v15RecordKey));
- for(const item of (Array.isArray(cloud)?cloud:[])){const k=v15RecordKey(item);if(!seen.has(k)){out.push(item);seen.add(k)}}
+function v15MergeArray(local,cloud,key=''){
+ const out=Array.isArray(local)?local.slice():[],seen=new Set(out.map(x=>v15RecordKey(x,key)));
+ for(const item of (Array.isArray(cloud)?cloud:[])){const k=v15RecordKey(item,key);if(!seen.has(k)){out.push(item);seen.add(k)}}
  return out;
 }
 function v15MergeStates(local,cloud){
  const merged={...cloud,...local,settings:{...(cloud.settings||{}),...(local.settings||{})}};
- for(const key of ['novels','chapters','history','saved','glossary','notes','bookmarks','chapterQueue'])merged[key]=v15MergeArray(local[key],cloud[key]);
+ for(const key of ['novels','chapters','history','saved','glossary','notes','bookmarks','chapterQueue'])merged[key]=v15MergeArray(local[key],cloud[key],key);
  // Keep the most recently saved current chapter; never discard a populated copy for an empty one.
  const lt=Number(local._savedAt||0),ct=Number(cloud._savedAt||0);
  merged.current=(lt>=ct&&local.current&&((local.current.source||'').length||(local.current.translation||'').length))?local.current:(cloud.current||local.current||null);
@@ -1567,7 +1582,7 @@ async function v15ReadCloudSnapshot(){
 }
 function v15LocalContainsCloud(local,cloud){
  const keys=['novels','chapters','history','saved','glossary','notes','bookmarks','chapterQueue'];
- for(const key of keys){const have=new Set((local[key]||[]).map(v15RecordKey));for(const item of (cloud[key]||[]))if(!have.has(v15RecordKey(item)))return false;}
+ for(const key of keys){const have=new Set((local[key]||[]).map(x=>v15RecordKey(x,key)));for(const item of (cloud[key]||[]))if(!have.has(v15RecordKey(item,key)))return false;}
  return true;
 }
 async function v15SaveMergedLocal(merged){
@@ -1656,6 +1671,40 @@ async function v7CloudDownload(){
  v7CloudStatus('✓ Cloud restore complete · '+merged.history.length+' history records · '+merged.novels.length+' novels loaded.');
  return true;
 }
+async function v155RecoverPreviousLocal(){
+ const db=await openNovelDB();
+ const saved=await new Promise((resolve,reject)=>{
+  const tx=db.transaction('recovery','readonly'),req=tx.objectStore('recovery').get('previous');
+  req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);
+ });
+ db.close();
+ if(!saved)throw new Error('No previous local snapshot is available on this device.');
+ const savedCount=Array.isArray(saved.history)?saved.history.length:0;
+ const currentCount=Array.isArray(state.history)?state.history.length:0;
+ if(!confirm('Recover the previous local snapshot?\\n\\nPrevious local history: '+savedCount+' records\\nCurrent local history: '+currentCount+' records\\n\\nThis replaces the current local state with the earlier IndexedDB snapshot. Cloud data will not be changed. Export a backup first if possible.'))return false;
+ // Preserve the current state as the new "previous" snapshot before restoring.
+ const db2=await openNovelDB();
+ await new Promise((resolve,reject)=>{
+  const tx=db2.transaction('recovery','readwrite');
+  tx.objectStore('recovery').put({...state,_recoverySavedAt:Date.now()},'before_v155_recovery');
+  tx.objectStore('recovery').put({...state,_recoverySavedAt:Date.now()},'previous');
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+ });
+ db2.close();
+ v7SuppressCloud=true;
+ try{
+  state={...saved,settings:{...state.settings,...(saved.settings||{})}};
+  delete state._recoverySavedAt;
+  localStorage.setItem(KEY,JSON.stringify(state));
+  await idbSave();
+  renderLibrary();renderLists();renderNotes();applySettings();
+  if(state.current){currentText=state.current.source||'';currentTranslation=state.current.translation||'';currentUrl=state.current.url||'';currentTitle=state.current.title||'';renderReader()}
+  updateHomeStats();
+ }finally{v7SuppressCloud=false}
+ v7CloudStatus('Previous local snapshot restored · '+savedCount+' history records. Cloud was not changed.');
+ v3Toast('Previous local history recovered');
+ return true;
+}
 function v12HasUserData(s){return !!(s&&((s.novels||[]).length||(s.history||[]).length||(s.saved||[]).length||(s.chapters||[]).length||(s.notes||[]).length||(s.glossary||[]).length||(s.current&&((s.current.source||'').length||(s.current.translation||'').length))));}
 async function v12RestoreCloudRecovery(){
  if(!v7CloudUser||!v7Db||!v7Firebase)throw new Error('Sign in first.');
@@ -1728,7 +1777,7 @@ async function v7CloudSync(silent=false){
 </script>
 
 <script>
-/* NovelFlow V15.4 interaction layer: quick find + reading focus. */
+/* NovelFlow V15.5 interaction layer: quick find + reading focus. */
 (()=>{
  const $=id=>document.getElementById(id);
  const overlay=$('nfSearchOverlay'),input=$('nfSearchInput'),results=$('nfSearchResults');
